@@ -204,34 +204,53 @@ input::placeholder{color:#526d95}
 .ask-card .record{background:#f8fbff;color:#152e5b}.ask-card .record small,.ask-card .record p{color:#334e76}.ask-card .record a{color:#163f99}
 @media(max-width:760px){.hero-veil{background:linear-gradient(90deg,#0d183be8 0%,#14234fbb 54%,#172b5c65 100%),linear-gradient(0deg,#112a59c9 0%,transparent 32%)}}
 
-/* CHCC phoenix edition: artwork is separate from the locally photographed dawn. */
+
+/* Logo-first CHCC hero: the supplied artwork, unobscured and above the copy. */
 .brand-thumb{width:3.48rem;height:auto;aspect-ratio:1.91;object-fit:cover;border:1px solid #ecd56a;border-radius:.3rem;background:#07143e}
-.cove-hero .hero-inner{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(1.25rem,5vw,5.2rem);align-items:center;padding-block:clamp(4rem,8vw,7rem) 8.3rem}
-.hero-copy{min-width:0}
-.cove-hero .hero-copy h1{font-size:clamp(3.4rem,7.9vw,7.05rem);line-height:.99}
-.hero-emblem{margin:0;width:min(100%,31.5rem);justify-self:end;align-self:center;min-width:0}
-.hero-emblem img{display:block;width:100%;height:auto;border:1px solid #efcf66;border-radius:clamp(.35rem,1.2vw,.86rem);box-shadow:0 .8rem 2.8rem #07102a9e;background:#061039}
-.hero-emblem figcaption{color:#eef5ff;font-size:.82rem;line-height:1.35;margin:.52rem 0 0;padding:.22rem .48rem;width:max-content;max-width:100%;border-radius:.2rem;background:#060b18ed;text-align:left}
-.cove-hero .hero-veil{background:linear-gradient(90deg,#101d3eea 0%,#12244bd8 26%,#17326085 53%,#326de412 72%,transparent 84%),linear-gradient(0deg,#102957bd 0%,transparent 34%)}
-.hero-bluebonnets{right:2.2%;bottom:-7%;width:min(35vw,29rem)}
+.logo-masthead{padding:.62rem 0 .85rem;background:radial-gradient(ellipse at 50% 46%,#193987 0%,#122963 48%,#0b1f54 100%);border-bottom:1px solid #2f5cae}
+.hero-emblem{margin:0 auto;width:min(100% - 1.25rem,65rem,calc(150svh - 13rem));min-width:min(calc(100% - 1.25rem),17rem)}
+.logo-stage{position:relative;overflow:hidden;isolation:isolate;background:#071438}
+.logo-stage img{display:block;width:100%;height:auto;object-fit:contain}
+.logo-stage::after{content:"";position:absolute;inset:-8% -28%;pointer-events:none;background:linear-gradient(108deg,transparent 42%,#ffd972 50%,transparent 58%);opacity:0;transform:translateX(-73%);mix-blend-mode:screen}
+.hero-emblem figcaption{display:flex;align-items:center;justify-content:space-between;gap:.35rem 1rem;flex-wrap:wrap;margin-top:.52rem;color:#e8f3ff;font-size:.86rem;line-height:1.35}
+.logo-replay{display:inline-flex;align-items:center;justify-content:center;gap:.43rem;min-height:44px;padding:.46rem .7rem;font-weight:700;line-height:1.15;color:#ffdf71;background:#142952;border:1px solid #ffdf71;border-radius:.4rem}
+.logo-replay:hover{background:#223f78}.logo-replay:focus-visible{outline-color:#ffdc59}
+.logo-welcome{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(130deg,#ecf5ff 25%,#dfebfd 67%,#b8d5ff 100%);border-bottom:1px solid #91afde}
+.welcome-copy{position:relative;padding-block:clamp(2.4rem,6vw,5.7rem);z-index:1}
+.welcome-copy h1{font-size:clamp(2.8rem,8vw,6.8rem);line-height:1.02;margin:.8rem 0 1.05rem}
+.welcome-copy .hero-subtitle{font-family:var(--serif);font-size:clamp(1.32rem,3vw,2.22rem);font-weight:500;line-height:1.17;color:#173d94;margin:0}
+.welcome-copy p:not(.hero-subtitle){max-width:38rem;color:#233c64;font-size:clamp(1rem,2vw,1.12rem)}
+.welcome-copy .actions{margin-top:1.2rem}
+.welcome-bluebonnets{position:absolute;right:1%;bottom:-18%;width:min(26vw,22rem);height:auto;z-index:-1;pointer-events:none;opacity:.33}
+.visit-sunrise{margin:1.3rem 0 0}
+.visit-sunrise img{display:block;width:100%;height:clamp(11rem,35vw,24rem);object-fit:cover;object-position:50% 56%;border-radius:.47rem}
+.visit-sunrise figcaption{margin-top:.45rem;color:#334e76;font-size:.86rem}
 .roots figure img{width:min(100%,29rem);border:1px solid #35598c;border-radius:.55rem;background:#061039}
-@media(max-width:960px){.cove-hero .hero-inner{gap:1.3rem}.cove-hero .hero-copy h1{font-size:clamp(3rem,7.7vw,5.12rem)}}
 @media(max-width:760px){
- .cove-hero .hero-inner{display:block;padding-block:3.1rem 8.5rem}
- .cove-hero .hero-copy h1{max-width:14ch;font-size:clamp(2.8rem,11.6vw,5.1rem)}
- .hero-emblem{margin-top:1.6rem;width:min(100%,27.5rem)}
- .hero-emblem figcaption{font-size:.76rem}
- .hero-bluebonnets{right:-2%;bottom:-6%;width:min(48vw,20rem)}
- .cove-hero .hero-image{object-position:62% 48%}
- .cove-hero .hero-veil{background:linear-gradient(90deg,#07162dee,#10274cba 65%,#13234b56),linear-gradient(0deg,#0e254ebc 0%,transparent 37%)}
+ .logo-masthead{padding:.48rem 0 .65rem}
+ .hero-emblem{width:calc(100% - .85rem)}
+ .hero-emblem figcaption{gap:.35rem .5rem;margin-top:.4rem;font-size:.74rem}
+ .logo-replay{font-size:.8rem;padding-inline:.48rem}
+ .welcome-copy{padding-block:2.45rem 2.75rem}
+ .welcome-bluebonnets{width:min(52vw,16rem);right:-2.2rem;bottom:-12%;opacity:.16}
 }
-@media(max-width:400px){.mast .brand-thumb{width:2.47rem;height:auto}}
+@media(max-width:400px){.mast .brand-thumb{width:2.47rem;height:auto}.hero-emblem figcaption{font-size:.7rem}}
 @media(prefers-reduced-motion:no-preference){
- .hero-reveal .hero-emblem{animation:phoenix-rise 2.9s cubic-bezier(.17,.66,.2,1) .18s both;transform-origin:50% 85%}
- @keyframes phoenix-rise{
-  0%{transform:translateY(36px) scale(.965);opacity:.46;filter:brightness(.77)}
-  60%{opacity:1;filter:brightness(1)}
+ .hero-reveal .logo-stage img{animation:logo-rise 3.55s cubic-bezier(.14,.72,.18,1) both;transform-origin:50% 12%}
+ .hero-reveal .logo-stage::after{animation:logo-gold-sweep 2.15s ease-in-out .92s both}
+ @keyframes logo-rise{
+  0%{transform:translateY(14px) scale(.90);opacity:.50;filter:brightness(.75)}
+  56%{opacity:1;filter:brightness(1)}
   100%{transform:none;opacity:1;filter:none}
  }
+ @keyframes logo-gold-sweep{
+  0%{transform:translateX(-73%);opacity:0}
+  25%,65%{opacity:.16}
+  100%{transform:translateX(73%);opacity:0}
+ }
 }
-@media(prefers-reduced-motion:reduce){.hero-emblem{animation:none!important;transform:none!important}}
+@media(prefers-reduced-motion:reduce){
+ .logo-replay{display:none!important}
+ .logo-stage img,.logo-stage::after{animation:none!important;transform:none!important}
+ .logo-stage::after{opacity:0}
+}
