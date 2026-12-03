@@ -211,7 +211,7 @@ input::placeholder{color:#526d95}
 .hero-emblem{margin:0 auto;width:min(100% - 1.25rem,65rem,calc(150svh - 13rem));min-width:min(calc(100% - 1.25rem),17rem)}
 .logo-stage{position:relative;overflow:hidden;isolation:isolate;background:#071438}
 .logo-stage img{display:block;width:100%;height:auto;object-fit:contain}
-.logo-stage::after{content:"";position:absolute;inset:-8% -28%;pointer-events:none;background:linear-gradient(108deg,transparent 42%,#ffd972 50%,transparent 58%);opacity:0;transform:translateX(-73%);mix-blend-mode:screen}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;visibility:hidden}.logo-stage.video-active .hero-video{visibility:visible}
 .hero-emblem figcaption{display:flex;align-items:center;justify-content:space-between;gap:.35rem 1rem;flex-wrap:wrap;margin-top:.52rem;color:#e8f3ff;font-size:.86rem;line-height:1.35}
 .logo-replay{display:inline-flex;align-items:center;justify-content:center;gap:.43rem;min-height:44px;padding:.46rem .7rem;font-weight:700;line-height:1.15;color:#ffdf71;background:#142952;border:1px solid #ffdf71;border-radius:.4rem}
 .logo-replay:hover{background:#223f78}.logo-replay:focus-visible{outline-color:#ffdc59}
@@ -235,22 +235,6 @@ input::placeholder{color:#526d95}
  .welcome-bluebonnets{width:min(52vw,16rem);right:-2.2rem;bottom:-12%;opacity:.16}
 }
 @media(max-width:400px){.mast .brand-thumb{width:2.47rem;height:auto}.hero-emblem figcaption{font-size:.7rem}}
-@media(prefers-reduced-motion:no-preference){
- .hero-reveal .logo-stage img{animation:logo-rise 3.55s cubic-bezier(.14,.72,.18,1) both;transform-origin:50% 12%}
- .hero-reveal .logo-stage::after{animation:logo-gold-sweep 2.15s ease-in-out .92s both}
- @keyframes logo-rise{
-  0%{transform:translateY(14px) scale(.90);opacity:.50;filter:brightness(.75)}
-  56%{opacity:1;filter:brightness(1)}
-  100%{transform:none;opacity:1;filter:none}
- }
- @keyframes logo-gold-sweep{
-  0%{transform:translateX(-73%);opacity:0}
-  25%,65%{opacity:.16}
-  100%{transform:translateX(73%);opacity:0}
- }
-}
 @media(prefers-reduced-motion:reduce){
- .logo-replay{display:none!important}
- .logo-stage img,.logo-stage::after{animation:none!important;transform:none!important}
- .logo-stage::after{opacity:0}
+ .logo-replay,.hero-video{display:none!important}
 }

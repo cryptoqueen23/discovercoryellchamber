@@ -154,12 +154,43 @@ $("filters").addEventListener("submit",e=>e.preventDefault());$("filters").addEv
 $("profile").onsubmit=e=>{e.preventDefault();let url;try{url=new URL($("publicWebsite").value);if(!/^https?:$/.test(url.protocol))throw Error()}catch{$("draft-msg").textContent=dict.error;return}const blob=new Blob([JSON.stringify({type:$("requestType").value,name:$("publicName").value.trim(),publicWebsite:url.href,status:"NOT_SUBMITTED"},null,2)],{type:"application/json"});const path=URL.createObjectURL(blob);const a=link("","");a.href=path;a.download="discover-coryell-draft.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(path),500);$("draft-msg").textContent=dict.draft};
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvent=e;$("install").hidden=false});$("install").onclick=async()=>{if(installEvent){await installEvent.prompt();installEvent=null;$("install").hidden=true}};if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 function initLogoMotion(){
- const hero=$("home"),replay=$("hero-replay"),reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
- const update=()=>{replay.hidden=reduced.matches;if(reduced.matches)hero.classList.remove("hero-reveal")};
- if(typeof reduced.addEventListener==="function")reduced.addEventListener("change",update);
- else if(typeof reduced.addListener==="function")reduced.addListener(update);
- replay.addEventListener("click",()=>{if(reduced.matches)return;hero.classList.remove("hero-reveal");void hero.offsetWidth;hero.classList.add("hero-reveal")});
- update();
+ const video=$("hero-video"),replay=$("hero-replay"),stage=video.parentElement;
+ const still=stage.querySelector("img");
+ const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
+ const supported=Boolean(video.canPlayType('video/mp4; codecs="avc1.4D401F"'));
+ let attempt=0;
+ function showStill(){stage.classList.remove("video-active")}
+ function usePreference(){
+  replay.hidden=reduced.matches||!supported;
+  if(reduced.matches){
+   ++attempt;
+   video.pause();showStill();
+   if(video.hasAttribute("src")){video.removeAttribute("src");video.removeAttribute("poster");video.load()}
+  }
+ }
+ async function play(restart=false){
+  if(reduced.matches||!supported)return;
+  const request=++attempt;
+  video.defaultMuted=true;video.muted=true;
+  if(!video.hasAttribute("src")||video.error){
+   video.poster=still.currentSrc||still.getAttribute("src");
+   video.src=video.dataset.src;
+  }else if(restart){
+   try{video.currentTime=0}catch{}
+  }
+  try{await video.play()}catch{if(request===attempt)showStill()}
+ }
+ video.addEventListener("playing",()=>{if(!reduced.matches)stage.classList.add("video-active")});
+ for(const event of ["ended","error","emptied"])video.addEventListener(event,showStill);
+ replay.addEventListener("click",()=>play(true));
+ if(typeof reduced.addEventListener==="function")reduced.addEventListener("change",usePreference);
+ else if(typeof reduced.addListener==="function")reduced.addListener(usePreference);
+ usePreference();
+ if(!reduced.matches&&supported){
+  // A network or autoplay failure leaves the responsive still image visible.
+  if(still.complete)play();
+  else {still.addEventListener("load",()=>play(),{once:true});still.addEventListener("error",()=>play(),{once:true})}
+ }
 }
 render();initNavigation();initLogoMotion();$("ask-form").hidden=false;$("ask-fallback").hidden=true;$("profile").hidden=false;fetch("./data.json",{credentials:"same-origin"}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{if(!Array.isArray(d.businesses)||!Array.isArray(d.communities))throw Error();data=d;loaded=true}).catch(()=>{}).finally(()=>{waiting=false;render()});
 
