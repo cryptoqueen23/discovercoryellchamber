@@ -245,3 +245,22 @@ input::placeholder{color:#526d95}
 #chcc-formation-notice p:last-child{margin-bottom:0}
 #chcc-formation-notice strong{color:#fff!important;font-size:1.05em;font-weight:750}
 #chcc-formation-notice p[lang="es"]{border-top:1px solid rgba(255,255,255,.35);padding-top:.9rem}
+
+/* The homepage keeps its introductions and actions; long content is tap-to-open. */
+.compact-home main>.section,.compact-home main>section:not(.logo-hero)>.section{padding-block:clamp(1.75rem,4.2vw,3.35rem)}
+.compact-home #roots{padding-block:clamp(1.75rem,4.2vw,3.35rem);align-items:start}
+.compact-home .destination-intro{padding-bottom:clamp(1.4rem,3vw,2.7rem)}
+.page-disclosure{display:block;margin-top:.65rem;border:1px solid #9cb2d5;border-radius:.55rem;background:#f8fbff;color:#193c7e}
+.page-disclosure>summary{display:list-item;cursor:pointer;padding:.72rem .9rem;min-height:44px;font-weight:750;line-height:1.35;overflow-wrap:anywhere}
+.page-disclosure>summary:hover{background:#eaf3ff;border-radius:.55rem}
+.page-disclosure>summary::marker{color:#1c4ea7}
+.page-disclosure[open]>summary{border-bottom:1px solid #a9beda}
+.disclosure-body{padding:.65rem clamp(.5rem,2vw,1rem);min-width:0}
+.disclosure-body>.grid:first-child{margin-top:0}
+.disclosure-body>.visitor-plan:first-child,.disclosure-body>.gates-photo:first-child{margin-top:0}
+.atlas-disclosures{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:.8rem;align-items:start}
+.atlas-disclosures .map-card{border:0;padding:0;background:transparent}
+.atlas-disclosures .map-card h3{margin-top:.2rem}
+#brand-details{margin-top:0}
+#brand-details figure{margin:0 auto;text-align:center}
+@media(max-width:815px){.atlas-disclosures{grid-template-columns:minmax(0,1fr);gap:.1rem}}

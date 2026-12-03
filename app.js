@@ -15,6 +15,10 @@ Object.assign(es,storyCopy.es,{navMenu:"Menú",primaryNav:"Navegación principal
  load:"No se pudo cargar el directorio. Intenta actualizar la página.",
  noAnswer:"No hay fuentes que coincidan en esta guía. Prueba con una localidad, un tipo de negocio o uno de los ejemplos.",
  requestTypes:["Borrador de ficha nueva","Borrador de cambio de titularidad","Borrador de corrección"]});
+Object.assign(en,{verifiedTitle:"Verified business directory",verifiedDescription:"A separate listing of independently verified and approved businesses.",verifiedLink:ownerBusiness.copy.en.directoryLink});
+Object.assign(es,{verifiedTitle:"Directorio de negocios verificados",verifiedDescription:"Un listado separado de negocios verificados y aprobados.",verifiedLink:ownerBusiness.copy.es.directoryLink});
+Object.assign(en,{coveDetails:"Itinerary, photos and local history",gatesDetails:"Places to visit and courthouse photo",countyDetails:"Small towns and outdoor stops",brandDetails:"Chamber emblem",atlasResults:"Business listings, A–Z",atlasMap:"Community map and filters",calendarDetails:"Official community calendars",businessDetails:"Business resources and listing draft"});
+Object.assign(es,{coveDetails:"Itinerario, fotos e historia local",gatesDetails:"Lugares para visitar y foto del palacio de justicia",countyDetails:"Pueblos pequeños y espacios al aire libre",brandDetails:"Emblema de la Cámara",atlasResults:"Fichas de negocios, A–Z",atlasMap:"Mapa y filtros de localidades",calendarDetails:"Calendarios oficiales de la comunidad",businessDetails:"Recursos empresariales y borrador de ficha"});
 const categories={"Dining":"Gastronomía","Shopping":"Compras","Arts & entertainment":"Arte y entretenimiento","Home & trade services":"Hogar y oficios","Pet services":"Servicios para mascotas","Health":"Salud","Financial services":"Servicios financieros","Agriculture":"Agricultura","Tourism & lodging":"Turismo y alojamiento","Personal services":"Servicios personales"};
 const words={
  Dining:/\b(?:coffee|cafes?|cafe|comida|foods?|restaurants?|restaurantes?|dining|gastronomia|pizza|eat|comer|tacos?)\b/,
@@ -57,9 +61,17 @@ function options(selector,items,label){const s=$(selector),selected=s.value;s.re
 function getResults(q,city,cat){const key=norm(q).trim();return data.businesses.filter(s=>(!city||place(s)===city)&&(!cat||cats(s)===cat)&&(!key||norm([s.name,place(s),cats(s),categories[cats(s)],/book/.test(norm(s.name))?"books book store bookstore libreria libros":"",/coffee|cafe/.test(norm(s.name))?"coffee cafe cafetería":"",/taco/.test(norm(s.name))?"tacos taquería":""].join(" ")).includes(key))).sort((a,b)=>String(a.name).localeCompare(String(b.name),lang))}
 function record(s){const li=node("li",null,"record");li.append(node("strong",s.name),node("small",[place(s),typeLabel(cats(s))].filter(Boolean).join(" · ")));
 const url=source(s);if(url&&typeof url==="string")li.append(link(dict.source,url));if(web(s)&&web(s)!==url)li.append(link(dict.websiteLink,web(s)));const tiers=lang==="en"?{cross_checked:"Cross-checked",official_site:"Business source",public_source_only:"Discovery only · not independently verified"}:{cross_checked:"Contrastada",official_site:"Fuente del negocio",public_source_only:"Referencia inicial · sin verificación independiente"};li.append(node("small",[tiers[s.verification],s.checked_on].filter(Boolean).join(" · ")));if(s.secondary_source)li.append(link(lang==="en"?"Second source":"Segunda fuente",s.secondary_source));return li}
-function resultView(){const city=$("city").value, results=getResults($("query").value,city,$("category").value);$("results").replaceChildren(...results.map(record));$("count").textContent=waiting?(lang==="en"?"Loading directory…":"Cargando directorio…"):!loaded?dict.load:results.length?(lang==="en"?results.length+" matching locations":results.length+" ubicaciones encontradas"):dict.nothing;
+function resultView(){
+ const city=$("city").value,cat=$("category").value,q=$("query").value,results=getResults(q,city,cat);
+ const showOwner=!city&&(!cat||cat==="Financial services")&&ownerBusinessMatches(q);
+ const visible=results.map(s=>[s.name,record(s)]);
+ if(showOwner){const li=node("li",null,"record");li.id="phoenix-securitas";renderOwnerBusiness(li,lang);visible.push([ownerBusiness.name,li]);}
+ const order=new Intl.Collator(lang,{sensitivity:"base",numeric:true});visible.sort((a,b)=>order.compare(a[0],b[0]));
+ $("results").replaceChildren(...visible.map(([,el])=>el));
+ const locations=waiting?(lang==="en"?"Loading directory…":"Cargando directorio…"):!loaded?dict.load:results.length?(lang==="en"?results.length+" matching locations":results.length+" ubicaciones encontradas"):showOwner?(lang==="en"?"0 matching locations":"0 ubicaciones encontradas"):dict.nothing;
+ $("count").textContent=locations+(showOwner?" · "+ownerBusiness.copy[lang].matching:"");
 $all(".towns button").forEach(b=>b.setAttribute("aria-pressed",String(b.value===city)));$all(".marker").forEach(m=>{const active=m.getAttribute("data-town")===city;m.classList.toggle("active",active);m.parentElement.setAttribute("aria-pressed",String(active))})}
-function townButtons(){const svg=$("map-svg");svg.querySelectorAll(".marker-control").forEach(x=>x.remove());const cities=cityList();const choose=city=>{$("city").value=$("city").value===city?"":city;resultView()};$("towns").replaceChildren(...cities.map(city=>{const li=node("li"),b=node("button",city);b.type="button";b.value=city;b.addEventListener("click",()=>choose(city));li.append(b);return li}));const pairs=data.communities.filter(c=>c&&Number.isFinite(c.lat)&&Number.isFinite(c.lon));const points=pairs.length?pairs.map(c=>[c.name,[44+(c.lon+98.18)*400,44+(31.66-c.lat)*470]]):Object.entries(towns);points.forEach(([name,[x,y]])=>{const ns="http://www.w3.org/2000/svg",pin=document.createElementNS(ns,"g"),c=document.createElementNS(ns,"circle"),hit=document.createElementNS(ns,"circle"),t=document.createElementNS(ns,"text");for(const [k,v] of Object.entries({cx:x,cy:y,r:5,class:"marker","data-town":name}))c.setAttribute(k,v);for(const [k,v] of Object.entries({cx:x,cy:y,r:16,fill:"transparent"}))hit.setAttribute(k,v);for(const [k,v] of Object.entries({x:x+8,y:y-6,class:"map-label"}))t.setAttribute(k,v);t.textContent=name;pin.classList.add("marker-control");pin.setAttribute("aria-label",name);pin.setAttribute("role","button");pin.setAttribute("tabindex","0");pin.addEventListener("click",()=>choose(name));pin.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();choose(name)}});pin.append(c,hit,t);svg.append(pin)})}
+function townButtons(){const svg=$("map-svg");svg.querySelectorAll(".marker-control").forEach(x=>x.remove());const cities=cityList();const choose=city=>{$("city").value=$("city").value===city?"":city;$("atlas-results").open=true;resultView()};$("towns").replaceChildren(...cities.map(city=>{const li=node("li"),b=node("button",city);b.type="button";b.value=city;b.addEventListener("click",()=>choose(city));li.append(b);return li}));const pairs=data.communities.filter(c=>c&&Number.isFinite(c.lat)&&Number.isFinite(c.lon));const points=pairs.length?pairs.map(c=>[c.name,[44+(c.lon+98.18)*400,44+(31.66-c.lat)*470]]):Object.entries(towns);points.forEach(([name,[x,y]])=>{const ns="http://www.w3.org/2000/svg",pin=document.createElementNS(ns,"g"),c=document.createElementNS(ns,"circle"),hit=document.createElementNS(ns,"circle"),t=document.createElementNS(ns,"text");for(const [k,v] of Object.entries({cx:x,cy:y,r:5,class:"marker","data-town":name}))c.setAttribute(k,v);for(const [k,v] of Object.entries({cx:x,cy:y,r:16,fill:"transparent"}))hit.setAttribute(k,v);for(const [k,v] of Object.entries({x:x+8,y:y-6,class:"map-label"}))t.setAttribute(k,v);t.textContent=name;pin.classList.add("marker-control");pin.setAttribute("aria-label",name);pin.setAttribute("role","button");pin.setAttribute("tabindex","0");pin.addEventListener("click",()=>choose(name));pin.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();choose(name)}});pin.append(c,hit,t);svg.append(pin)})}
 function reply(q){
  asked=q;
  const t=norm(q).replace(/[^a-z0-9]+/g," ").trim(),a=$("answer");
@@ -102,7 +114,7 @@ function reply(q){
   a.append(node("p",dict.noAnswer),link(dict.directory,"#directory"));
  }
 }
-function render(){dict=lang==="en"?en:es;document.documentElement.lang=lang;document.title=lang==="en"?"Discover Coryell | Copperas Cove and beyond":"Discover Coryell | Copperas Cove y sus alrededores";$all("[data-t]").forEach(e=>e.textContent=dict[e.dataset.t]);$all("[data-alt]").forEach(e=>e.alt=dict[e.dataset.alt]);$all("[data-label]").forEach(e=>e.setAttribute("aria-label",dict[e.dataset.label]));$("language").textContent=lang==="en"?"Español":"English";$("language").lang=lang==="en"?"es":"en";$("language").setAttribute("aria-label",lang==="en"?"Español":"English");$("query").placeholder=dict.qPlaceholder;$("photo-credits-link").href="./photography.html?lang="+lang;$("map-svg").setAttribute("aria-label",lang==="en"?"Approximate community positions":"Posiciones aproximadas de las localidades");
+function render(){dict=lang==="en"?en:es;document.documentElement.lang=lang;document.title=lang==="en"?"Discover Coryell | Copperas Cove and beyond":"Discover Coryell | Copperas Cove y sus alrededores";$all("[data-t]").forEach(e=>e.textContent=dict[e.dataset.t]);$all("[data-alt]").forEach(e=>e.alt=dict[e.dataset.alt]);$all("[data-label]").forEach(e=>e.setAttribute("aria-label",dict[e.dataset.label]));$("language").textContent=lang==="en"?"Español":"English";$("language").lang=lang==="en"?"es":"en";$("language").setAttribute("aria-label",lang==="en"?"Español":"English");$("query").placeholder=dict.qPlaceholder;$("verified-directory-link").href="./directory.html?lang="+lang;$("photo-credits-link").href="./photography.html?lang="+lang;$("map-svg").setAttribute("aria-label",lang==="en"?"Approximate community positions":"Posiciones aproximadas de las localidades");
 for(const [x,list] of [["guides",g],["cove-stories",coveStories],["gates-stories",gatesStories],["county-stories",countyStories],["events",cal],["resources",res]])cards(x,list);options("city",["",...cityList()],x=>x||dict.all);options("category",["",...Object.keys(categories)],x=>x?typeLabel(x):dict.all);options("requestType",["new","claim","correction"],(_,i)=>dict.requestTypes[i]);$("suggestions").replaceChildren(...dict.suggest.map(q=>{const b=node("button",q);b.type="button";b.onclick=()=>{$("question").value=q;reply(q)};return b}));townButtons();resultView();renderDestinations();if(asked)reply(asked)}
 
 let compareYear="2026";
@@ -111,6 +123,27 @@ function photoFigure(photo){const fig=node("figure",null,"destination-photo");co
 function renderComparison(announce=false){const item=$("compare-view"), photo=compareYear==="2026"?heritagePhotos.downtown:compareYear==="2009"?heritagePhotos.downtown2009:compareYear==="2005"?heritagePhotos.downtown2005:null;item.replaceChildren(node("h4",compareYear));if(photo)item.append(photoFigure(photo));else item.append(node("p",dict["no"+compareYear],"photo-unavailable"));$all("#compare-buttons button").forEach(b=>b.setAttribute("aria-pressed",String(b.value===compareYear)));if(announce)$("compare-status").textContent=(lang==="es"?"Año seleccionado: ":"Selected year: ")+compareYear;}
 function renderDestinations(){const credit=photoCaption(heritagePhotos.sunrise);credit.id="visit-photo-credit";$("visit-photo-credit").replaceWith(credit);$("cove-gallery").replaceChildren(...[heritagePhotos.stage,heritagePhotos.skyline,heritagePhotos.downtown].map(photoFigure));$("compare-buttons").replaceChildren(...["1905","2005","2009","2026"].map(year=>{const b=node("button",year,"outline dark");b.type="button";b.value=year;b.setAttribute("aria-controls","compare-view");b.addEventListener("click",()=>{compareYear=year;renderComparison(true)});return b}));renderComparison()}
 // Progressive disclosure: without it all five links remain in the document.
+function revealCompactTarget(hash,move=false){
+ let id;try{id=decodeURIComponent(hash.slice(1))}catch{return}
+ let target=id?$(id):null;
+ if(!target&&id==="phoenix-securitas"){
+  for(const field of ["query","city","category"])$(field).value="";
+  resultView();target=$(id);
+ }
+ if(!target)return;
+ const outer={"copperas-cove":"cove-details",gatesville:"gates-details",beyond:"county-details",calendar:"calendar-details",business:"business-details"}[id];
+ if(typeof outer==="string")$(outer).open=true;
+ for(let el=target;el;el=el.parentElement)if(el.matches("details.page-disclosure"))el.open=true;
+ if(move)requestAnimationFrame(()=>target.scrollIntoView({block:"start",behavior:"instant"}));
+}
+function initCompactNavigation(){
+ document.addEventListener("click",e=>{
+  const anchor=e.target.closest?.("a[href^='#']");
+  if(anchor&&anchor.hash&&!e.defaultPrevented&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.shiftKey)revealCompactTarget(anchor.hash);
+ },true);
+ window.addEventListener("hashchange",()=>revealCompactTarget(location.hash,true));
+ if(location.hash)revealCompactTarget(location.hash,true);
+}
 function initNavigation(){
  const button=$("nav-toggle"), nav=$("primary-nav"), language=$("language");
  const media=window.matchMedia("(max-width: 815px)");
@@ -150,7 +183,7 @@ function initNavigation(){
  language.hidden=false;sync();
 }
 $("language").onclick=()=>{lang=lang==="en"?"es":"en";try{localStorage.setItem("dc-lang",lang)}catch{}try{const next=new URL(location.href);next.searchParams.set("lang",lang);history.replaceState(null,"",next)}catch{}render()};
-$("filters").addEventListener("submit",e=>e.preventDefault());$("filters").addEventListener("input",resultView);$("filters").addEventListener("reset",()=>setTimeout(resultView,0));$("ask-form").onsubmit=e=>{e.preventDefault();if($("question").value.trim())reply($("question").value.trim())};
+$("filters").addEventListener("submit",e=>{e.preventDefault();$("atlas-results").open=true;resultView()});$("filters").addEventListener("input",()=>{$("atlas-results").open=true;resultView()});$("filters").addEventListener("reset",()=>setTimeout(resultView,0));$("ask-form").onsubmit=e=>{e.preventDefault();if($("question").value.trim())reply($("question").value.trim())};
 $("profile").onsubmit=e=>{e.preventDefault();let url;try{url=new URL($("publicWebsite").value);if(!/^https?:$/.test(url.protocol))throw Error()}catch{$("draft-msg").textContent=dict.error;return}const blob=new Blob([JSON.stringify({type:$("requestType").value,name:$("publicName").value.trim(),publicWebsite:url.href,status:"NOT_SUBMITTED"},null,2)],{type:"application/json"});const path=URL.createObjectURL(blob);const a=link("","");a.href=path;a.download="discover-coryell-draft.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(path),500);$("draft-msg").textContent=dict.draft};
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvent=e;$("install").hidden=false});$("install").onclick=async()=>{if(installEvent){await installEvent.prompt();installEvent=null;$("install").hidden=true}};if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 function initLogoMotion(){
@@ -193,5 +226,5 @@ function initLogoMotion(){
   else {still.addEventListener("load",()=>play(),{once:true});still.addEventListener("error",()=>play(),{once:true})}
  }
 }
-render();initNavigation();initLogoMotion();$("ask-form").hidden=false;$("ask-fallback").hidden=true;$("profile").hidden=false;fetch("./data.json",{credentials:"same-origin"}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{if(!Array.isArray(d.businesses)||!Array.isArray(d.communities))throw Error();data=d;loaded=true}).catch(()=>{}).finally(()=>{waiting=false;render()});
+render();initCompactNavigation();initNavigation();initLogoMotion();$("ask-form").hidden=false;$("ask-fallback").hidden=true;$("profile").hidden=false;fetch("./data.json",{credentials:"same-origin"}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{if(!Array.isArray(d.businesses)||!Array.isArray(d.communities))throw Error();data=d;loaded=true}).catch(()=>{}).finally(()=>{waiting=false;render();if(location.hash==="#phoenix-securitas")revealCompactTarget(location.hash)});
 
