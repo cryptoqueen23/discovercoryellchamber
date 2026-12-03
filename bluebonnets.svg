@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 430" fill="none">
+  <defs>
+    <linearGradient id="leaf" x1="15" y1="0" x2="95" y2="70" gradientUnits="userSpaceOnUse"><stop stop-color="#8ADAE2"/><stop offset="1" stop-color="#1E709D"/></linearGradient>
+    <g id="floret">
+      <path d="M0 0C-7-9-13-9-13-2c1 6 8 9 13 8 3 6 10 6 13 2 2-5-4-9-13-8Z" fill="currentColor"/>
+      <path d="M-3 0C-5-4-8-4-8-1c1 3 4 5 6 3Z" fill="#D4EFFF" opacity=".71"/>
+    </g>
+    <g id="bloom">
+      <path d="M0-23Q4 13-4 49t-15 45" stroke="#4C81BA" stroke-width="2.2" opacity=".84"/>
+      <use href="#floret" style="color:#DCEBFF" transform="translate(0 -14) rotate(-23) scale(.43)"/>
+      <use href="#floret" style="color:#B9D7FF" transform="translate(-4 -7) rotate(13) scale(.54)"/>
+      <use href="#floret" style="color:#B2D4FF" transform="translate(7 0) rotate(29) scale(.52)"/>
+      <use href="#floret" style="color:#91B9FF" transform="translate(-9 5) rotate(14) scale(.68)"/>
+      <use href="#floret" style="color:#92B7FF" transform="translate(9 11) rotate(-20) scale(.68)"/>
+      <use href="#floret" style="color:#719BFF" transform="translate(-11 17) rotate(16) scale(.8)"/>
+      <use href="#floret" style="color:#6B96F8" transform="translate(11 23) rotate(-17) scale(.82)"/>
+      <use href="#floret" style="color:#6085F5" transform="translate(-14 29) rotate(12) scale(.92)"/>
+      <use href="#floret" style="color:#5D86F9" transform="translate(13 35) rotate(-19) scale(.94)"/>
+      <use href="#floret" style="color:#4F78F4" transform="translate(-16 42) rotate(10) scale(1.03)"/>
+      <use href="#floret" style="color:#557BEF" transform="translate(15 48) rotate(-17) scale(1.08)"/>
+      <use href="#floret" style="color:#4266D9" transform="translate(-18 55) rotate(11) scale(1.14)"/>
+      <use href="#floret" style="color:#426CEC" transform="translate(17 62) rotate(-17) scale(1.16)"/>
+      <use href="#floret" style="color:#3E60C8" transform="translate(-20 70) rotate(12) scale(1.24)"/>
+      <use href="#floret" style="color:#3F66DC" transform="translate(17 76) rotate(-16) scale(1.23)"/>
+      <use href="#floret" style="color:#354FBE" transform="translate(-21 83) rotate(9) scale(1.16)"/>
+      <use href="#floret" style="color:#3A5ECB" transform="translate(9 90) rotate(-12) scale(1.01)"/>
+    </g>
+    <path id="frond" d="M0 19C25-2 36-7 62-10 48 5 40 16 7 22c28-5 48 0 62 11-23 4-37 2-64-10 19 13 21 30 26 46C12 59 3 41 0 22-9 45-20 57-38 68c1-23 13-39 30-47-23 8-44 4-59-6 19-7 38-5 67 4Z" fill="url(#leaf)"/>
+  </defs>
+  <g opacity=".47" transform="translate(146 419) rotate(-29) scale(.66)"><path d="M0 9Q4-110-28-242" stroke="#79C8D5" stroke-width="4"/><use href="#frond" transform="translate(-7 -95) rotate(-12) scale(.78)"/><use href="#bloom" transform="translate(-24 -255) rotate(-9) scale(.66)"/></g>
+  <g opacity=".66" transform="translate(350 444) rotate(16) scale(.83)"><path d="M0 8Q14-130-22-278" stroke="#86D9D4" stroke-width="4"/><use href="#frond" transform="translate(3 -113) rotate(8) scale(.77)"/><use href="#bloom" transform="translate(-12 -290) rotate(-8) scale(.76)"/></g>
+  <g opacity=".86" transform="translate(231 439) rotate(-8)"><path d="M1 6Q36-135 25-299" stroke="#8DDBD8" stroke-width="4.5"/><use href="#frond" transform="translate(17 -111) rotate(17) scale(1.04)"/><use href="#frond" transform="translate(26 -166) rotate(-10) scale(.65)"/><use href="#bloom" transform="translate(25 -315) rotate(11) scale(.89)"/></g>
+</svg>
