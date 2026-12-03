@@ -238,3 +238,10 @@ input::placeholder{color:#526d95}
 @media(prefers-reduced-motion:reduce){
  .logo-replay,.hero-video{display:none!important}
 }
+
+/* Accessible CHCC formation notice on navy footer */
+#chcc-formation-notice{flex:1 1 100%;width:100%;color:#fff;background:rgba(0,0,0,.16);border:1px solid rgba(255,255,255,.28);border-radius:12px;padding:1rem 1.15rem;line-height:1.65;font-size:1rem;overflow-wrap:break-word}
+#chcc-formation-notice p{color:#fff!important;opacity:1!important;font-size:inherit!important;line-height:inherit;margin:0 0 .9rem}
+#chcc-formation-notice p:last-child{margin-bottom:0}
+#chcc-formation-notice strong{color:#fff!important;font-size:1.05em;font-weight:750}
+#chcc-formation-notice p[lang="es"]{border-top:1px solid rgba(255,255,255,.35);padding-top:.9rem}
