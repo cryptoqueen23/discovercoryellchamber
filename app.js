@@ -161,15 +161,15 @@ function initLogoMotion(){
  let attempt=0;
  function showStill(){stage.classList.remove("video-active")}
  function usePreference(){
-  replay.hidden=reduced.matches||!supported;
-  if(reduced.matches){
+  replay.hidden=reduced.matches||!supported||!navigator.onLine;
+  if(reduced.matches||!navigator.onLine){
    ++attempt;
    video.pause();showStill();
    if(video.hasAttribute("src")){video.removeAttribute("src");video.removeAttribute("poster");video.load()}
   }
  }
  async function play(restart=false){
-  if(reduced.matches||!supported)return;
+  if(reduced.matches||!supported||!navigator.onLine)return;
   const request=++attempt;
   video.defaultMuted=true;video.muted=true;
   if(!video.hasAttribute("src")||video.error){
@@ -180,13 +180,14 @@ function initLogoMotion(){
   }
   try{await video.play()}catch{if(request===attempt)showStill()}
  }
- video.addEventListener("playing",()=>{if(!reduced.matches)stage.classList.add("video-active")});
+ video.addEventListener("playing",()=>{if(!reduced.matches&&navigator.onLine)stage.classList.add("video-active")});
  for(const event of ["ended","error","emptied"])video.addEventListener(event,showStill);
  replay.addEventListener("click",()=>play(true));
  if(typeof reduced.addEventListener==="function")reduced.addEventListener("change",usePreference);
  else if(typeof reduced.addListener==="function")reduced.addListener(usePreference);
+ window.addEventListener("online",usePreference);window.addEventListener("offline",usePreference);
  usePreference();
- if(!reduced.matches&&supported){
+ if(!reduced.matches&&supported&&navigator.onLine){
   // A network or autoplay failure leaves the responsive still image visible.
   if(still.complete)play();
   else {still.addEventListener("load",()=>play(),{once:true});still.addEventListener("error",()=>play(),{once:true})}
