@@ -1,5 +1,5 @@
-const cacheName='discover-coryell-v2026-12-03-authentic-nav-v3';
-const shell=['./','./index.html','./styles.css','./app.js','./data.json','./hero.webp','./manifest.webmanifest','./icon-192.png','./icon-512.png','./brand-small.webp','./brand.webp','./brand-favicon.svg','./destinations.js','./photography.html','./photography.js','./cove-sunrise.webp','./cove-stage.webp','./cove-skyline.webp','./cove-hero.webp','./cove-hero-mobile.webp','./cove-downtown-2005.webp','./cove-downtown-2009.webp'];
+const cacheName='discover-coryell-v2026-12-03-bluebonnet-v1';
+const shell=['./','./index.html','./styles.css','./app.js','./data.json','./hero.webp','./manifest.webmanifest','./icon-192.png','./icon-512.png','./brand-small.webp','./brand.webp','./brand-favicon.svg','./destinations.js','./photography.html','./photography.js','./cove-sunrise.webp','./bluebonnets.svg','./cove-stage.webp','./cove-skyline.webp','./cove-hero.webp','./cove-hero-mobile.webp','./cove-downtown-2005.webp','./cove-downtown-2009.webp'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(cacheName).then(c=>c.addAll(shell)))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('discover-coryell-')&&k!==cacheName).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{

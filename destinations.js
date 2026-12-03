@@ -33,3 +33,18 @@ heritagePhotos.downtown2005={file:"cove-downtown-2005.webp",source:"https://comm
 heritagePhotos.downtown2009={file:"cove-downtown-2009.webp",source:"https://commons.wikimedia.org/wiki/File:Copperas_Cove_downtown-2009.JPG",license:"Public domain",licenseEs:"Dominio público",rights:"https://commons.wikimedia.org/wiki/Template:PD-self",credit:"Viceroy Bob",en:"Avenue D between Main and 1st Street, Copperas Cove, labeled 2009",es:"Avenida D entre Main y 1st Street, Copperas Cove, fechada en 2009",noteEn:"The creator dates this view July 5, 2009; camera metadata shows 2006. The exact capture date is unverified.",noteEs:"El autor fecha esta vista el 5 de julio de 2009; los metadatos de la cámara indican 2006. La fecha exacta no está verificada."};
 Object.assign(storyCopy.en,{compareLead:"Choose a year label. Where dates disagree, we show the discrepancy. These photos do not share a camera angle.",photoDateAlert:"Dates and rights"});
 Object.assign(storyCopy.es,{compareLead:"Elige una etiqueta de año. Indicamos cualquier discrepancia de fechas. Las fotos no tienen el mismo ángulo.",photoDateAlert:"Fechas y derechos"});
+
+Object.assign(storyCopy.en,{
+ heroEyebrow:"Coryell Hispanic Chamber of Commerce",heroTitle:"Discover Coryell",heroSubtitle:"Start in Copperas Cove, the City of Five Hills.",intro:"From Ogletree Gap at sunrise to the county square in Gatesville, find reasons to stop, shop local and stay a little longer. Everyone is welcome.",
+ replaySunrise:"Replay sunrise",planVisit:"Plan your visit",visitIntro:"Three stops for a first visit. Check official details before you set out.",
+ visitMorning:"Start at Ogletree Gap",visitTrails:"Check the city trail guide",
+ visitMidday:"Take a downtown detour",visitDowntown:"Find downtown stops",
+ visitAfternoon:"Make time for a community event",visitEvents:"Check the city calendar"
+});
+Object.assign(storyCopy.es,{
+ heroEyebrow:"Cámara de Comercio Hispana de Coryell",heroTitle:"Discover Coryell",heroSubtitle:"Comienza en Copperas Cove, la Ciudad de las Cinco Colinas.",intro:"Del amanecer en Ogletree Gap a la plaza de Gatesville, encuentra razones para hacer una parada, comprar local y quedarte un poco más. Aquí todo el mundo es bienvenido.",
+ replaySunrise:"Repetir el amanecer",planVisit:"Planea tu visita",visitIntro:"Tres paradas para una primera visita. Consulta la información oficial antes de salir.",
+ visitMorning:"Comienza en Ogletree Gap",visitTrails:"Consulta la guía municipal de senderos",
+ visitMidday:"Date una vuelta por el centro",visitDowntown:"Encuentra lugares en el centro",
+ visitAfternoon:"Haz tiempo para un evento local",visitEvents:"Consulta el calendario municipal"
+});
