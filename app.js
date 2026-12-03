@@ -17,6 +17,8 @@ Object.assign(es,storyCopy.es,{navMenu:"Menú",primaryNav:"Navegación principal
  requestTypes:["Borrador de ficha nueva","Borrador de cambio de titularidad","Borrador de corrección"]});
 Object.assign(en,{verifiedTitle:"Verified business directory",verifiedDescription:"A separate listing of independently verified and approved businesses.",verifiedLink:ownerBusiness.copy.en.directoryLink});
 Object.assign(es,{verifiedTitle:"Directorio de negocios verificados",verifiedDescription:"Un listado separado de negocios verificados y aprobados.",verifiedLink:ownerBusiness.copy.es.directoryLink});
+Object.assign(en,{coveDetails:"Itinerary, photos and local history",gatesDetails:"Places to visit and courthouse photo",countyDetails:"Small towns and outdoor stops",brandDetails:"Chamber emblem",atlasResults:"Business listings, A–Z",atlasMap:"Community map and filters",calendarDetails:"Official community calendars",businessDetails:"Business resources and listing draft"});
+Object.assign(es,{coveDetails:"Itinerario, fotos e historia local",gatesDetails:"Lugares para visitar y foto del palacio de justicia",countyDetails:"Pueblos pequeños y espacios al aire libre",brandDetails:"Emblema de la Cámara",atlasResults:"Fichas de negocios, A–Z",atlasMap:"Mapa y filtros de localidades",calendarDetails:"Calendarios oficiales de la comunidad",businessDetails:"Recursos empresariales y borrador de ficha"});
 const categories={"Dining":"Gastronomía","Shopping":"Compras","Arts & entertainment":"Arte y entretenimiento","Home & trade services":"Hogar y oficios","Pet services":"Servicios para mascotas","Health":"Salud","Financial services":"Servicios financieros","Agriculture":"Agricultura","Tourism & lodging":"Turismo y alojamiento","Personal services":"Servicios personales"};
 const words={
  Dining:/\b(?:coffee|cafes?|cafe|comida|foods?|restaurants?|restaurantes?|dining|gastronomia|pizza|eat|comer|tacos?)\b/,
@@ -69,7 +71,7 @@ function resultView(){
  const locations=waiting?(lang==="en"?"Loading directory…":"Cargando directorio…"):!loaded?dict.load:results.length?(lang==="en"?results.length+" matching locations":results.length+" ubicaciones encontradas"):showOwner?(lang==="en"?"0 matching locations":"0 ubicaciones encontradas"):dict.nothing;
  $("count").textContent=locations+(showOwner?" · "+ownerBusiness.copy[lang].matching:"");
 $all(".towns button").forEach(b=>b.setAttribute("aria-pressed",String(b.value===city)));$all(".marker").forEach(m=>{const active=m.getAttribute("data-town")===city;m.classList.toggle("active",active);m.parentElement.setAttribute("aria-pressed",String(active))})}
-function townButtons(){const svg=$("map-svg");svg.querySelectorAll(".marker-control").forEach(x=>x.remove());const cities=cityList();const choose=city=>{$("city").value=$("city").value===city?"":city;resultView()};$("towns").replaceChildren(...cities.map(city=>{const li=node("li"),b=node("button",city);b.type="button";b.value=city;b.addEventListener("click",()=>choose(city));li.append(b);return li}));const pairs=data.communities.filter(c=>c&&Number.isFinite(c.lat)&&Number.isFinite(c.lon));const points=pairs.length?pairs.map(c=>[c.name,[44+(c.lon+98.18)*400,44+(31.66-c.lat)*470]]):Object.entries(towns);points.forEach(([name,[x,y]])=>{const ns="http://www.w3.org/2000/svg",pin=document.createElementNS(ns,"g"),c=document.createElementNS(ns,"circle"),hit=document.createElementNS(ns,"circle"),t=document.createElementNS(ns,"text");for(const [k,v] of Object.entries({cx:x,cy:y,r:5,class:"marker","data-town":name}))c.setAttribute(k,v);for(const [k,v] of Object.entries({cx:x,cy:y,r:16,fill:"transparent"}))hit.setAttribute(k,v);for(const [k,v] of Object.entries({x:x+8,y:y-6,class:"map-label"}))t.setAttribute(k,v);t.textContent=name;pin.classList.add("marker-control");pin.setAttribute("aria-label",name);pin.setAttribute("role","button");pin.setAttribute("tabindex","0");pin.addEventListener("click",()=>choose(name));pin.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();choose(name)}});pin.append(c,hit,t);svg.append(pin)})}
+function townButtons(){const svg=$("map-svg");svg.querySelectorAll(".marker-control").forEach(x=>x.remove());const cities=cityList();const choose=city=>{$("city").value=$("city").value===city?"":city;$("atlas-results").open=true;resultView()};$("towns").replaceChildren(...cities.map(city=>{const li=node("li"),b=node("button",city);b.type="button";b.value=city;b.addEventListener("click",()=>choose(city));li.append(b);return li}));const pairs=data.communities.filter(c=>c&&Number.isFinite(c.lat)&&Number.isFinite(c.lon));const points=pairs.length?pairs.map(c=>[c.name,[44+(c.lon+98.18)*400,44+(31.66-c.lat)*470]]):Object.entries(towns);points.forEach(([name,[x,y]])=>{const ns="http://www.w3.org/2000/svg",pin=document.createElementNS(ns,"g"),c=document.createElementNS(ns,"circle"),hit=document.createElementNS(ns,"circle"),t=document.createElementNS(ns,"text");for(const [k,v] of Object.entries({cx:x,cy:y,r:5,class:"marker","data-town":name}))c.setAttribute(k,v);for(const [k,v] of Object.entries({cx:x,cy:y,r:16,fill:"transparent"}))hit.setAttribute(k,v);for(const [k,v] of Object.entries({x:x+8,y:y-6,class:"map-label"}))t.setAttribute(k,v);t.textContent=name;pin.classList.add("marker-control");pin.setAttribute("aria-label",name);pin.setAttribute("role","button");pin.setAttribute("tabindex","0");pin.addEventListener("click",()=>choose(name));pin.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();choose(name)}});pin.append(c,hit,t);svg.append(pin)})}
 function reply(q){
  asked=q;
  const t=norm(q).replace(/[^a-z0-9]+/g," ").trim(),a=$("answer");
@@ -121,6 +123,27 @@ function photoFigure(photo){const fig=node("figure",null,"destination-photo");co
 function renderComparison(announce=false){const item=$("compare-view"), photo=compareYear==="2026"?heritagePhotos.downtown:compareYear==="2009"?heritagePhotos.downtown2009:compareYear==="2005"?heritagePhotos.downtown2005:null;item.replaceChildren(node("h4",compareYear));if(photo)item.append(photoFigure(photo));else item.append(node("p",dict["no"+compareYear],"photo-unavailable"));$all("#compare-buttons button").forEach(b=>b.setAttribute("aria-pressed",String(b.value===compareYear)));if(announce)$("compare-status").textContent=(lang==="es"?"Año seleccionado: ":"Selected year: ")+compareYear;}
 function renderDestinations(){const credit=photoCaption(heritagePhotos.sunrise);credit.id="visit-photo-credit";$("visit-photo-credit").replaceWith(credit);$("cove-gallery").replaceChildren(...[heritagePhotos.stage,heritagePhotos.skyline,heritagePhotos.downtown].map(photoFigure));$("compare-buttons").replaceChildren(...["1905","2005","2009","2026"].map(year=>{const b=node("button",year,"outline dark");b.type="button";b.value=year;b.setAttribute("aria-controls","compare-view");b.addEventListener("click",()=>{compareYear=year;renderComparison(true)});return b}));renderComparison()}
 // Progressive disclosure: without it all five links remain in the document.
+function revealCompactTarget(hash,move=false){
+ let id;try{id=decodeURIComponent(hash.slice(1))}catch{return}
+ let target=id?$(id):null;
+ if(!target&&id==="phoenix-securitas"){
+  for(const field of ["query","city","category"])$(field).value="";
+  resultView();target=$(id);
+ }
+ if(!target)return;
+ const outer={"copperas-cove":"cove-details",gatesville:"gates-details",beyond:"county-details",calendar:"calendar-details",business:"business-details"}[id];
+ if(typeof outer==="string")$(outer).open=true;
+ for(let el=target;el;el=el.parentElement)if(el.matches("details.page-disclosure"))el.open=true;
+ if(move)requestAnimationFrame(()=>target.scrollIntoView({block:"start",behavior:"instant"}));
+}
+function initCompactNavigation(){
+ document.addEventListener("click",e=>{
+  const anchor=e.target.closest?.("a[href^='#']");
+  if(anchor&&anchor.hash&&!e.defaultPrevented&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.shiftKey)revealCompactTarget(anchor.hash);
+ },true);
+ window.addEventListener("hashchange",()=>revealCompactTarget(location.hash,true));
+ if(location.hash)revealCompactTarget(location.hash,true);
+}
 function initNavigation(){
  const button=$("nav-toggle"), nav=$("primary-nav"), language=$("language");
  const media=window.matchMedia("(max-width: 815px)");
@@ -160,7 +183,7 @@ function initNavigation(){
  language.hidden=false;sync();
 }
 $("language").onclick=()=>{lang=lang==="en"?"es":"en";try{localStorage.setItem("dc-lang",lang)}catch{}try{const next=new URL(location.href);next.searchParams.set("lang",lang);history.replaceState(null,"",next)}catch{}render()};
-$("filters").addEventListener("submit",e=>e.preventDefault());$("filters").addEventListener("input",resultView);$("filters").addEventListener("reset",()=>setTimeout(resultView,0));$("ask-form").onsubmit=e=>{e.preventDefault();if($("question").value.trim())reply($("question").value.trim())};
+$("filters").addEventListener("submit",e=>{e.preventDefault();$("atlas-results").open=true;resultView()});$("filters").addEventListener("input",()=>{$("atlas-results").open=true;resultView()});$("filters").addEventListener("reset",()=>setTimeout(resultView,0));$("ask-form").onsubmit=e=>{e.preventDefault();if($("question").value.trim())reply($("question").value.trim())};
 $("profile").onsubmit=e=>{e.preventDefault();let url;try{url=new URL($("publicWebsite").value);if(!/^https?:$/.test(url.protocol))throw Error()}catch{$("draft-msg").textContent=dict.error;return}const blob=new Blob([JSON.stringify({type:$("requestType").value,name:$("publicName").value.trim(),publicWebsite:url.href,status:"NOT_SUBMITTED"},null,2)],{type:"application/json"});const path=URL.createObjectURL(blob);const a=link("","");a.href=path;a.download="discover-coryell-draft.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(path),500);$("draft-msg").textContent=dict.draft};
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvent=e;$("install").hidden=false});$("install").onclick=async()=>{if(installEvent){await installEvent.prompt();installEvent=null;$("install").hidden=true}};if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 function initLogoMotion(){
@@ -203,5 +226,5 @@ function initLogoMotion(){
   else {still.addEventListener("load",()=>play(),{once:true});still.addEventListener("error",()=>play(),{once:true})}
  }
 }
-render();initNavigation();initLogoMotion();$("ask-form").hidden=false;$("ask-fallback").hidden=true;$("profile").hidden=false;fetch("./data.json",{credentials:"same-origin"}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{if(!Array.isArray(d.businesses)||!Array.isArray(d.communities))throw Error();data=d;loaded=true}).catch(()=>{}).finally(()=>{waiting=false;render()});
+render();initCompactNavigation();initNavigation();initLogoMotion();$("ask-form").hidden=false;$("ask-fallback").hidden=true;$("profile").hidden=false;fetch("./data.json",{credentials:"same-origin"}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{if(!Array.isArray(d.businesses)||!Array.isArray(d.communities))throw Error();data=d;loaded=true}).catch(()=>{}).finally(()=>{waiting=false;render();if(location.hash==="#phoenix-securitas")revealCompactTarget(location.hash)});
 
