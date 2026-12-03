@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import worker from './worker.mjs';
+const req=(path,method='GET')=>new Request(new URL(path,'https://example.invalid'),{method});
+assert.equal((await worker.fetch(req('/api/v1/listings'),{})).status,503);
+assert.equal((await worker.fetch(req('/api/v1/listings','POST'),{})).status,405);
+assert.equal((await worker.fetch(req('/api/v1/claims'),{})).status,404);
+assert.equal(await (await worker.fetch(req('/discover/'),{ASSETS:{fetch:()=>new Response('static')}})).text(),'static');
+const env={DB:{prepare(sql){assert(sql.includes('FROM directory_public'));assert(!sql.includes('Gatesville'));return {bind(...p){assert.deepEqual(p.slice(0,5),['Gatesville','Gatesville','','','100%']);assert.equal(p[5],'%100\\%%');return {async all(){return {results:[{name:'A verified example'}]}}}}}}}};
+assert.deepEqual(await (await worker.fetch(req('/api/v1/listings?lang=es&city=Gatesville&q=100%25'),env)).json(),{language:'es',results:[{name:'A verified example'}]});
+console.log('5 future Worker routing, fail-closed and parameter-binding checks passed');
