@@ -46,3 +46,28 @@ header{background:linear-gradient(105deg,var(--midnight),#122c59)}footer,.ask-ca
 .cove-hero h1 span{color:var(--champagne)}.cove-hero .artnote{background:#07182ff2}.cove-chapter{background:linear-gradient(190deg,#e7eef5,#f6f1e5)}.beyond-chapter{background:linear-gradient(120deg,#e9f1f6,#f6f3ea)}.atlas{background:#e4eef5}.map-outline{fill:#d5e6f1;stroke:#435d74}.route{stroke:#536c84}.marker{fill:var(--royal);stroke:var(--ivory)}.marker.active{fill:var(--champagne);stroke:var(--midnight)}.map-label{fill:var(--midnight);stroke:var(--ivory)}.map-card [role=button]:focus-visible circle:first-of-type{stroke:var(--sapphire);stroke-width:3}.date-note{display:block;margin:.45rem 0;font-weight:700}.destination-photo img,.gates-photo img{background:#d7e1ea}.compare .destination-photo img{background:#e1e5e9}
 .credit-page{padding-block:2rem 4rem}.credit-page .records{margin-top:1.2rem}.credit-toolbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}.credit-page .record{padding:1.05rem}.credit-page h1{font-size:clamp(2.5rem,7vw,5rem);max-width:none}.credit-page .record a{font-weight:700}
 @media(max-width:560px){.cove-hero.has-place-photo::before{background:linear-gradient(90deg,#07182ff8 0%,#10294ab5 68%,#10294a7f),url('./cove-sunrise.webp') 59% 50%/cover no-repeat}}
+
+/* Responsive primary navigation. With JavaScript off, every route stays visible. */
+.primary-nav{gap:.25rem clamp(.2rem,1vw,.7rem)}
+.primary-nav a{display:inline-flex;align-items:center;min-height:44px;padding:.38rem .6rem;border-radius:.35rem}
+.primary-nav a:hover,.primary-nav a:focus-visible{text-decoration:underline;text-underline-offset:.26em}
+.primary-nav .nav-ask{color:var(--champagne);font-weight:750;border:1px solid var(--champagne);margin-inline-start:.22rem}
+.nav-toggle{display:inline-flex;align-items:center;justify-content:center;gap:.46rem;min-width:44px;min-height:44px;padding:.56rem .75rem;border:1px solid var(--champagne);background:transparent;color:var(--champagne);font-weight:750;line-height:1.15}
+.nav-icon{fill:none;stroke:currentColor;stroke-linecap:round;stroke-width:1.7}
+#ask:focus{outline-offset:-4px}
+@media(max-width:815px){
+ .mast{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:.45rem;padding-block:.6rem;min-height:0}
+ .mast .brand{grid-column:1;grid-row:1}
+ .mast .nav-toggle{grid-column:2;grid-row:1}
+ .mast #language{grid-column:3;grid-row:1}
+ .mast .primary-nav{grid-column:1/-1;grid-row:2;order:initial;font-size:1rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.34rem;border-top:1px solid rgba(232,203,136,.55);padding-top:.5rem}
+ .primary-nav a{padding:.45rem .62rem;min-width:0}
+ .primary-nav .nav-ask{grid-column:1/-1;margin-inline-start:0}
+}
+@media(max-width:400px){
+ .mast .brand{gap:.35rem;font-size:1.04rem}
+ .mast .brand small{font-size:.52rem;letter-spacing:.07em}
+ .mast .brand-thumb{width:2.2rem;height:2.2rem}
+ .nav-toggle,#language{padding-inline:.38rem;font-size:.85rem}
+ .nav-icon{width:16px;height:16px}
+}
