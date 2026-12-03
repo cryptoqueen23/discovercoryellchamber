@@ -9,3 +9,8 @@ Directory: source-linked records include evidence tier and check dates. Leads ar
 
 ## Review
 Smoke-test at localhost on a secure-origin browser. Check EN/ES, links, directory, filters, marker selection, profile download, offline reload, reduced motion, and responsive 320/375/390/768/1024/1440/1920 px layout. Obtain physical mobile PWA installation and human screen reader/zoom sign-off before describing production accessibility. No live payments, external message collection, or release approvals.
+
+## Operation Authentic Coryell
+Copperas Cove leads the bilingual visitor guide. The hero shows Tracy Keller’s real Ogletree Gap sunrise; Gatesville’s courthouse photo moved to the Gatesville chapter. The Copperas Cove story links to the Texas Historical Commission, the city’s parks and library, and the Copperas Cove Economic Development Corporation. The smaller-community stories use the county’s history and state library maps. No substitute stock photographs or unverified venue opening promises.
+
+The downtown comparison has keyboard-operable buttons for 1905, 2005, 2009 and 2026. The two disputed early digital dates show source-label and camera metadata differences directly. No 1905 image is redistributed. See [Photography credits](./photography.html) for original sources, attribution, licenses and visual changes. The [Photo library](./photo-library.html) has expanded records and is not precached. Existing dataset and deployment settings are unchanged by this content edit.
