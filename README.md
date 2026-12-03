@@ -17,3 +17,6 @@ The downtown comparison has keyboard-operable buttons for 1905, 2005, 2009 and 2
 
 ## Visitor release check
 The English and Spanish gallery pages, photo registry, and local gallery media are saved by the installed offline guide. A saved address opens the same page and honors the language query parameter; an uncached route shows a bilingual offline notice instead of the wrong page. The service-worker cache is scoped to the deployment path. This does not save independent sites linked as sources or make first-time offline access possible. Form drafts are downloaded locally and never submitted.
+
+## CHCC phoenix artwork
+The owner-supplied CHCC phoenix appears as brand artwork in the site header, hero and heritage section. The hero retains the separately credited Tracy Keller photograph of Ogletree Gap and the decorative vector bluebonnets. The responsive full artwork and social share image preserve the original composition; the miniature header and icon derivatives use detail crops. Artwork is not presented as a photo or as documentary evidence. The phoenix rises once as the dawn photo drifts; the visitor can replay both layers together. The entire sequence honors reduced motion.

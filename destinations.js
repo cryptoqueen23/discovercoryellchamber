@@ -36,15 +36,28 @@ Object.assign(storyCopy.es,{compareLead:"Elige una etiqueta de año. Indicamos c
 
 Object.assign(storyCopy.en,{
  heroEyebrow:"Coryell Hispanic Chamber of Commerce",heroTitle:"Discover Coryell",heroSubtitle:"Start in Copperas Cove, the City of Five Hills.",intro:"From Ogletree Gap at sunrise to the county square in Gatesville, find reasons to stop, shop local and stay a little longer. Everyone is welcome.",
- replaySunrise:"Replay sunrise",planVisit:"Plan your visit",visitIntro:"Three stops for a first visit. Check official details before you set out.",
+ replaySunrise:"Replay hero animation",planVisit:"Plan your visit",visitIntro:"Three stops for a first visit. Check official details before you set out.",
  visitMorning:"Start at Ogletree Gap",visitTrails:"Check the city trail guide",
  visitMidday:"Take a downtown detour",visitDowntown:"Find downtown stops",
  visitAfternoon:"Make time for a community event",visitEvents:"Check the city calendar"
 });
 Object.assign(storyCopy.es,{
  heroEyebrow:"Cámara de Comercio Hispana de Coryell",heroTitle:"Discover Coryell",heroSubtitle:"Comienza en Copperas Cove, la Ciudad de las Cinco Colinas.",intro:"Del amanecer en Ogletree Gap a la plaza de Gatesville, encuentra razones para hacer una parada, comprar local y quedarte un poco más. Aquí todo el mundo es bienvenido.",
- replaySunrise:"Repetir el amanecer",planVisit:"Planea tu visita",visitIntro:"Tres paradas para una primera visita. Consulta la información oficial antes de salir.",
+ replaySunrise:"Repetir animación",planVisit:"Planea tu visita",visitIntro:"Tres paradas para una primera visita. Consulta la información oficial antes de salir.",
  visitMorning:"Comienza en Ogletree Gap",visitTrails:"Consulta la guía municipal de senderos",
  visitMidday:"Date una vuelta por el centro",visitDowntown:"Encuentra lugares en el centro",
  visitAfternoon:"Haz tiempo para un evento local",visitEvents:"Consulta el calendario municipal"
+});
+
+Object.assign(storyCopy.en,{
+ phoenixAlt:"CHCC chamber emblem: a gold phoenix with Mexican and Puerto Rican flags in its wings.",
+ phoenixCaption:"Chamber emblem · Brand artwork",
+ brandAlt:"Coryell Hispanic Chamber of Commerce (CHCC) phoenix emblem.",
+ brandNote:"Coryell Hispanic Chamber of Commerce brand illustration."
+});
+Object.assign(storyCopy.es,{
+ phoenixAlt:"Emblema de la CHCC: un fénix dorado con las banderas de México y Puerto Rico en sus alas.",
+ phoenixCaption:"Emblema de la Cámara · Ilustración de marca",
+ brandAlt:"Emblema del fénix de la Cámara de Comercio Hispana de Coryell (CHCC).",
+ brandNote:"Ilustración de marca de la Cámara de Comercio Hispana de Coryell."
 });

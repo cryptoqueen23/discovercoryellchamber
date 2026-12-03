@@ -1,7 +1,7 @@
 const scope=new URL(self.registration.scope);
 const prefix='discover-coryell-scope:'+encodeURIComponent(scope.pathname)+':';
-const cacheName=prefix+'guide-v1';
-const shell=['index.html','styles.css','app.js','data.json','hero.webp','manifest.webmanifest','icon-192.png','icon-512.png','brand-small.webp','brand.webp','brand-favicon.svg','destinations.js','photography.html','photography.js','photo-library.html','photo-library-es.html','photo-registry.csv','cove-sunrise.webp','bluebonnets.svg','cove-stage.webp','cove-skyline.webp','cove-hero.webp','cove-hero-mobile.webp','cove-downtown-2005.webp','cove-downtown-2009.webp','album/cove-army-community-52437.webp','album/cove-army-community-52438.webp','album/cove-army-community-52439.webp','album/cove-highschool-2009.webp','album/cove-stage-alternate.webp','album/cove-stage-marker.webp','album/cove-sunrise-alternate.webp'];
+const cacheName=prefix+'phoenix-v1';
+const shell=['index.html','styles.css','app.js','data.json','hero.webp','manifest.webmanifest','icon-192.png','icon-512.png','brand-small.webp','brand.webp','brand-mobile.webp','brand-favicon.png','destinations.js','photography.html','photography.js','photo-library.html','photo-library-es.html','photo-registry.csv','cove-sunrise.webp','bluebonnets.svg','cove-stage.webp','cove-skyline.webp','cove-hero.webp','cove-hero-mobile.webp','cove-downtown-2005.webp','cove-downtown-2009.webp','album/cove-army-community-52437.webp','album/cove-army-community-52438.webp','album/cove-army-community-52439.webp','album/cove-highschool-2009.webp','album/cove-stage-alternate.webp','album/cove-stage-marker.webp','album/cove-sunrise-alternate.webp'];
 const cachedPaths=new Set(shell);
 const urlFor=path=>new URL(path,scope).href;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(cacheName).then(c=>c.addAll(shell.map(path=>new Request(urlFor(path),{cache:'reload'})))))});

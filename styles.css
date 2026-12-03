@@ -203,3 +203,35 @@ input::placeholder{color:#526d95}
 .ask-card{background:linear-gradient(124deg,#153679 2%,#2156b7 90%)}
 .ask-card .record{background:#f8fbff;color:#152e5b}.ask-card .record small,.ask-card .record p{color:#334e76}.ask-card .record a{color:#163f99}
 @media(max-width:760px){.hero-veil{background:linear-gradient(90deg,#0d183be8 0%,#14234fbb 54%,#172b5c65 100%),linear-gradient(0deg,#112a59c9 0%,transparent 32%)}}
+
+/* CHCC phoenix edition: artwork is separate from the locally photographed dawn. */
+.brand-thumb{width:3.48rem;height:auto;aspect-ratio:1.91;object-fit:cover;border:1px solid #ecd56a;border-radius:.3rem;background:#07143e}
+.cove-hero .hero-inner{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(1.25rem,5vw,5.2rem);align-items:center;padding-block:clamp(4rem,8vw,7rem) 8.3rem}
+.hero-copy{min-width:0}
+.cove-hero .hero-copy h1{font-size:clamp(3.4rem,7.9vw,7.05rem);line-height:.99}
+.hero-emblem{margin:0;width:min(100%,31.5rem);justify-self:end;align-self:center;min-width:0}
+.hero-emblem img{display:block;width:100%;height:auto;border:1px solid #efcf66;border-radius:clamp(.35rem,1.2vw,.86rem);box-shadow:0 .8rem 2.8rem #07102a9e;background:#061039}
+.hero-emblem figcaption{color:#eef5ff;font-size:.82rem;line-height:1.35;margin:.52rem 0 0;padding:.22rem .48rem;width:max-content;max-width:100%;border-radius:.2rem;background:#060b18ed;text-align:left}
+.cove-hero .hero-veil{background:linear-gradient(90deg,#101d3eea 0%,#12244bd8 26%,#17326085 53%,#326de412 72%,transparent 84%),linear-gradient(0deg,#102957bd 0%,transparent 34%)}
+.hero-bluebonnets{right:2.2%;bottom:-7%;width:min(35vw,29rem)}
+.roots figure img{width:min(100%,29rem);border:1px solid #35598c;border-radius:.55rem;background:#061039}
+@media(max-width:960px){.cove-hero .hero-inner{gap:1.3rem}.cove-hero .hero-copy h1{font-size:clamp(3rem,7.7vw,5.12rem)}}
+@media(max-width:760px){
+ .cove-hero .hero-inner{display:block;padding-block:3.1rem 8.5rem}
+ .cove-hero .hero-copy h1{max-width:14ch;font-size:clamp(2.8rem,11.6vw,5.1rem)}
+ .hero-emblem{margin-top:1.6rem;width:min(100%,27.5rem)}
+ .hero-emblem figcaption{font-size:.76rem}
+ .hero-bluebonnets{right:-2%;bottom:-6%;width:min(48vw,20rem)}
+ .cove-hero .hero-image{object-position:62% 48%}
+ .cove-hero .hero-veil{background:linear-gradient(90deg,#07162dee,#10274cba 65%,#13234b56),linear-gradient(0deg,#0e254ebc 0%,transparent 37%)}
+}
+@media(max-width:400px){.mast .brand-thumb{width:2.47rem;height:auto}}
+@media(prefers-reduced-motion:no-preference){
+ .hero-reveal .hero-emblem{animation:phoenix-rise 2.9s cubic-bezier(.17,.66,.2,1) .18s both;transform-origin:50% 85%}
+ @keyframes phoenix-rise{
+  0%{transform:translateY(36px) scale(.965);opacity:.46;filter:brightness(.77)}
+  60%{opacity:1;filter:brightness(1)}
+  100%{transform:none;opacity:1;filter:none}
+ }
+}
+@media(prefers-reduced-motion:reduce){.hero-emblem{animation:none!important;transform:none!important}}
