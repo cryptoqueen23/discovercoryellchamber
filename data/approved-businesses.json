@@ -1,5 +1,24 @@
 {
   "schema_version": 1,
   "generated_at": "2026-12-03",
-  "businesses": []
+  "businesses": [
+    {
+      "name": "Dollar General #23505",
+      "county": "Coryell",
+      "city": "Jonesboro",
+      "category": "General merchandise",
+      "website": "https://www.dollargeneral.com/store-directory/tx/jonesboro/23505",
+      "verification_status": "verified",
+      "public_approved": true
+    },
+    {
+      "name": "Conners Crushed Stone: Cowart Quarry",
+      "county": "Coryell",
+      "city": "Oglesby",
+      "category": "Industrial aggregate supplier",
+      "website": "https://connerscrushedstone.com/",
+      "verification_status": "verified",
+      "public_approved": true
+    }
+  ]
 }
