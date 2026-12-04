@@ -10,3 +10,7 @@
 #theme-toggle{min-height:44px;padding:.55rem .75rem;border:1px solid #f0d484;border-radius:9px;background:#142c58;color:#fff1bc;font:700 .9rem system-ui;cursor:pointer}
 #theme-toggle:focus-visible{outline:3px solid #ffdc82;outline-offset:3px}
 @media(max-width:700px){#theme-toggle{padding:.48rem .6rem;font-size:.83rem}}
+
+/* Compact header lightbulb control */
+#theme-toggle{width:44px;min-width:44px;max-width:44px;height:44px;min-height:44px;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:1.3rem;line-height:1;flex:0 0 44px}
+@media(max-width:700px){#theme-toggle{width:40px;min-width:40px;max-width:40px;height:40px;min-height:40px;padding:0;font-size:1.15rem;flex:0 0 40px}}
