@@ -35,3 +35,11 @@
 /* Legal formation notice: show exactly one language even when older scripts are cached. */
 #chcc-formation-notice p[hidden]{display:none!important}
 html:lang(en) #chcc-formation-notice p[lang="es"],html:lang(es) #chcc-formation-notice p[lang="en"]{display:none!important}
+
+/* Mobile contrast: navy text on navy panels was unreadable. */
+:root[data-theme="dark"] .destination-nav a,:root[data-theme="dark"] .destination-nav a:visited{color:#f3f7ff!important}
+:root[data-theme="dark"] .destination-nav a>span:first-child{color:#ffdc82!important}
+:root[data-theme="dark"] .destination-nav a:hover,:root[data-theme="dark"] .destination-nav a:focus-visible{color:#102548!important;background:#ffe39b!important}
+:root[data-theme="dark"] .destination-nav a:hover>span:first-child,:root[data-theme="dark"] .destination-nav a:focus-visible>span:first-child{color:#102548!important}
+:root[data-theme="dark"] .logo-welcome .outline.dark,:root[data-theme="dark"] .logo-welcome .outline.dark:visited{color:#fff!important;border-color:#9cb7e6!important;background:#203b68!important}
+:root[data-theme="dark"] .logo-welcome .outline.dark:hover,:root[data-theme="dark"] .logo-welcome .outline.dark:focus-visible{color:#12294c!important;background:#ffdc82!important;border-color:#ffdc82!important}
