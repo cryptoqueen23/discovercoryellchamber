@@ -48,17 +48,16 @@
       "description": "App development and website development"
     },
     {
-      "name": "Marimer Cruz-Nieves",
+      "name": "Marimer Cruz-Nieves | Crypto Consultant",
       "county": "Coryell",
       "city": "Copperas Cove",
       "phone": "512-387-2748",
-      "contact": "Marimer Cruz-Nieves",
       "verification_status": "owner_confirmed",
       "public_approved": true,
       "operating_status": "owner_reported",
       "source_type": "owner_provided",
       "category": "Finance and insurance",
-      "description": "Crypto consultant; cryptocurrency consulting services"
+      "description": "Cryptocurrency consulting"
     }
   ]
 }
