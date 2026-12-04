@@ -24,14 +24,15 @@
       "name": "Phoenix Securitas",
       "county": "Coryell",
       "city": "Copperas Cove",
-      "category": "Insurance",
+      "category": "Finance and insurance",
       "website": "https://www.phoenixsecuritas.com/",
       "phone": "512-387-2748",
       "description": "Life insurance and private health insurance; online and by phone",
       "verification_status": "owner_confirmed",
       "public_approved": true,
       "operating_status": "owner_reported",
-      "source_type": "owner_provided"
+      "source_type": "owner_provided",
+      "featured": true
     }
   ]
 }
