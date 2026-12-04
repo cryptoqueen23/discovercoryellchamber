@@ -1,0 +1,12 @@
+/* Shared accessible theme palette */
+:root[data-theme="dark"]{color-scheme:dark;--ink:#eaf1ff;--ink2:#c6d4ed;--sand:#0b1428;--cream:#15243e;--deep:#09132a;--line:#526381;--gold:#ffdc82}
+:root[data-theme="dark"] body{background:#0b1428;color:#eaf1ff}
+:root[data-theme="dark"] .atlas,:root[data-theme="dark"] .logo-welcome,:root[data-theme="dark"] .destination-intro,:root[data-theme="dark"] .roots,:root[data-theme="dark"] #calendar,:root[data-theme="dark"] #business,:root[data-theme="dark"] #notifications{background:#101e36;color:#eaf1ff}
+:root[data-theme="dark"] .page-disclosure,:root[data-theme="dark"] .card,:root[data-theme="dark"] .record,:root[data-theme="dark"] .map-card,:root[data-theme="dark"] .signup,:root[data-theme="dark"] .ask-card{background:#192a47;color:#edf3ff;border-color:#566b91}
+:root[data-theme="dark"] .page-disclosure>summary:hover{background:#263d60}
+:root[data-theme="dark"] .page-disclosure>summary::marker{color:#ffdc82}
+:root[data-theme="dark"] .hero-subtitle,:root[data-theme="dark"] .welcome-copy p,:root[data-theme="dark"] .fine,:root[data-theme="dark"] .card p{color:#d1def2}
+:root[data-theme="dark"] input,:root[data-theme="dark"] select,:root[data-theme="dark"] textarea{background:#101d33;color:#f1f6ff;border-color:#8296b8}
+#theme-toggle{min-height:44px;padding:.55rem .75rem;border:1px solid #f0d484;border-radius:9px;background:#142c58;color:#fff1bc;font:700 .9rem system-ui;cursor:pointer}
+#theme-toggle:focus-visible{outline:3px solid #ffdc82;outline-offset:3px}
+@media(max-width:700px){#theme-toggle{padding:.48rem .6rem;font-size:.83rem}}
