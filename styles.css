@@ -264,3 +264,11 @@ input::placeholder{color:#526d95}
 #brand-details{margin-top:0}
 #brand-details figure{margin:0 auto;text-align:center}
 @media(max-width:815px){.atlas-disclosures{grid-template-columns:minmax(0,1fr);gap:.1rem}}
+
+/* Bilingual directory preview: accessible contrast on mobile and in both themes */
+.atlas .directory-preview{max-width:720px;background:#f9fbff;color:#13294b;border:1px solid #bac8db;border-radius:16px;padding:clamp(1.2rem,4vw,2rem);box-shadow:0 8px 24px #07183218}
+.atlas .directory-preview h3{color:#13294b;margin:0 0 .7rem;font-size:clamp(1.6rem,4.8vw,2.2rem)}
+.atlas .directory-preview p{color:#294363;line-height:1.6;margin:.4rem 0 1.35rem}
+.atlas .directory-preview .directory-preview-link{background:#214581;color:#fff;border:2px solid #214581;min-height:48px;padding:.75rem 1rem;max-width:100%;text-align:center;white-space:normal}
+.atlas .directory-preview .directory-preview-link:hover,.atlas .directory-preview .directory-preview-link:focus-visible{background:#173563;color:#fff}
+@media(max-width:520px){.atlas .directory-preview{padding:1.2rem}.atlas .directory-preview .directory-preview-link{width:100%}}
