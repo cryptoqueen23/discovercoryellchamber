@@ -282,3 +282,10 @@ input::placeholder{color:#526d95}
 .cove-chapter .page-disclosure>summary,.beyond-chapter .page-disclosure>summary{color:#fff}
 .cove-chapter .page-disclosure .disclosure-body,.beyond-chapter .page-disclosure .disclosure-body{background:#f7faff;color:#193454}
 .cove-chapter .page-disclosure .disclosure-body p,.beyond-chapter .page-disclosure .disclosure-body p{color:#294361}
+
+/* Permanent story-card contrast: base design uses navy cards in BOTH themes. */
+#cove-stories .card,#gates-stories .card,#county-stories .card{background:#1b2e4e!important;border-color:#6980a5!important;color:#f3f7ff!important}
+#cove-stories .card h3,#gates-stories .card h3,#county-stories .card h3{color:#fff!important}
+#cove-stories .card p,#gates-stories .card p,#county-stories .card p{color:#e4ecfa!important}
+#cove-stories .card .eyebrow,#gates-stories .card .eyebrow,#county-stories .card .eyebrow{color:#ffdb82!important}
+#cove-stories .card a,#gates-stories .card a,#county-stories .card a{color:#ffdc82!important}
