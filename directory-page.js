@@ -18,7 +18,7 @@ function render(){
  if(state!=="ready"||!shown.length){results.append(node("div",state!=="ready"?t[state]:entries.length?t.noMatch:t.empty,"empty"));return}
  for(const b of shown){
   const card=node("article",null,"card"+(b.featured?" featured-business":""));if(b.featured)card.append(node("small",lang==="es"?"NEGOCIO DESTACADO":"FEATURED BUSINESS","featured-label"));card.append(node("h3",b.name),node("p",[b.category,b.city,lang==="en"?b.county+" County":"Condado de "+b.county].filter(Boolean).join(" · "),"muted"));
-  if(b.verification_status==="owner_confirmed")card.append(node("small",lang==="es"?"Información confirmada por el propietario; no verificada independientemente":"Owner-confirmed information; not independently verified","tag"));if(b.website&&/^https:\/\//i.test(b.website)){const link=node("a",t.website);link.href=b.website;link.rel="noreferrer";card.append(link)}results.append(card);
+  if(b.description)card.append(node("p",b.description,"muted"));if(b.contact)card.append(node("p",b.contact,"muted"));if(b.phone){const phone=node("a",b.phone);phone.href="tel:"+b.phone.replace(/[^+\d]/g,"");card.append(phone)}if(b.verification_status==="owner_confirmed")card.append(node("small",lang==="es"?"Información confirmada por el propietario; no verificada independientemente":"Owner-confirmed information; not independently verified","tag"));if(b.website&&/^https:\/\//i.test(b.website)){const link=node("a",t.website);link.href=b.website;link.rel="noreferrer";card.append(link)}results.append(card);
  }
 }
 function translate(){
