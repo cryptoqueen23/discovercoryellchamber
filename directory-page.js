@@ -12,7 +12,7 @@ function render(){
  renderPublicRecords();
  const t=langCopy[lang],term=norm(q.value).trim(),order=new Intl.Collator(lang,{sensitivity:"base",numeric:true});
  const shown=entries.filter(b=>(!term||norm([b.name,b.category,b.city,b.description].join(" ")).includes(term))&&(!county.value||b.county===county.value)&&(!cat.value||b.category===cat.value)).sort((a,b)=>order.compare(a.name,b.name));
- const showOwner=!county.value&&!cat.value&&ownerBusinessMatches(q.value);byId("owner-submitted").hidden=!showOwner;
+ const showOwner=(!county.value||county.value==="Coryell")&&(!cat.value||cat.value==="Insurance")&&ownerBusinessMatches(q.value);byId("owner-submitted").hidden=!showOwner;
  byId("count").textContent=state==="ready"?(lang==="en"?shown.length+" approved "+(shown.length===1?"listing":"listings"):shown.length+" "+(shown.length===1?"ficha aprobada":"fichas aprobadas")):"";
  results.replaceChildren();
  if(state!=="ready"||!shown.length){results.append(node("div",state!=="ready"?t[state]:entries.length?t.noMatch:t.empty,"empty"));return}
@@ -28,7 +28,7 @@ function translate(){
  document.querySelectorAll("[data-copy]").forEach(e=>e.textContent=t[e.dataset.copy]||({owner:owner.section,intro:owner.approvedNote})[e.dataset.copy]);
  q.placeholder=t.placeholder;county.options[0].textContent=t.counties;byId("back").href="./index.html?lang="+lang+"#directory";
  const order=new Intl.Collator(lang,{sensitivity:"base",numeric:true});
- const values=[...new Set([...entries,...publicEntries].map(b=>b.category).filter(Boolean))].sort(order.compare);
+ const values=[...new Set(["Insurance",...[...entries,...publicEntries].map(b=>b.category).filter(Boolean)])].sort(order.compare);
  cat.replaceChildren(new Option(t.categories,""),...values.map(v=>new Option(v,v)));cat.value=values.includes(old)?old:"";
  const button=byId("language");button.lang=lang==="en"?"es":"en";button.textContent=lang==="en"?"Español":"English";button.hidden=false;
  renderOwnerBusiness(byId("phoenix-securitas"),lang);render();
