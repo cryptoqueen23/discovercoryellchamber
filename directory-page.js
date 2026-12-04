@@ -11,7 +11,7 @@ const norm=v=>String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLo
 const recordKey=b=>[norm(b.name).replace(/[^a-z0-9]/g,""),norm(b.city),norm(b.county)].join("|");
 function render(){
  const t=langCopy[lang],term=norm(q.value).trim(),order=new Intl.Collator(lang,{sensitivity:"base",numeric:true});
- const tokens=term.split(/\\s+/).filter(Boolean);
+ const tokens=term.split(/\s+/).filter(Boolean);
  const matches=b=>{
   const hay=norm([b.name,b.category,b.city,b.county,b.description,b.contact,b.phone,...(b.search_terms||[])].filter(Boolean).join(" "));
   const textMatch=!tokens.length||tokens.every(word=>hay.includes(word));
