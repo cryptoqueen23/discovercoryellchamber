@@ -76,6 +76,32 @@
         "Lampasas"
       ],
       "service_delivery": "Online and by phone"
+    },
+    {
+      "name": "1st Edition Book Store",
+      "county": "Coryell",
+      "city": "Copperas Cove",
+      "category": "Bookstores and media",
+      "address": "101 W Avenue D, Copperas Cove, TX 76522",
+      "phone": "254-302-9919",
+      "description": "Independent local bookstore",
+      "verification_status": "public_source_confirmed",
+      "public_approved": true,
+      "featured": true,
+      "source_url": "https://coveedc.com/living/downtown-cove-r"
+    },
+    {
+      "name": "Thai Kitchen",
+      "county": "Coryell",
+      "city": "Copperas Cove",
+      "category": "Restaurants and dining",
+      "address": "107 Cove Terrace Shopping Center, Copperas Cove, TX 76522",
+      "phone": "254-577-5075",
+      "description": "Thai restaurant offering dine-in and takeout",
+      "verification_status": "public_source_confirmed",
+      "public_approved": true,
+      "featured": true,
+      "source_url": "https://restaurantjump.com/thai-kitchen-76522/"
     }
   ]
 }
