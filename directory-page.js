@@ -12,17 +12,17 @@ function render(){
  const t=langCopy[lang],term=norm(q.value).trim(),order=new Intl.Collator(lang,{sensitivity:"base",numeric:true});
  const shown=entries.filter(b=>(!term||norm([b.name,b.category,b.city,b.description].join(" ")).includes(term))&&(!county.value||b.county===county.value||b.service_counties?.includes(county.value))&&(!cat.value||b.category===cat.value)).sort((a,b)=>order.compare(a.name,b.name));const featured=shown.filter(b=>b.featured===true),regular=shown.filter(b=>b.featured!==true);
  
- byId("count").textContent="";byId("approved-listings-title").hidden=true;byId("featured-title").hidden=state==="ready"&&!featured.length;
+ byId("count").textContent=state==="ready"&&regular.length?(lang==="es"?regular.length+" negocios":regular.length+" business listings"):"";byId("approved-listings-title").hidden=state==="ready"&&!regular.length;byId("featured-title").hidden=state==="ready"&&!featured.length;
  results.replaceChildren();const featuredResults=byId("featured-results");featuredResults.replaceChildren();
- if(state!=="ready"){results.append(node("div",t[state]||t.error,"empty"));return}if(!shown.length){results.hidden=true;featuredResults.hidden=true;renderPublicRecords();return}results.hidden=true;featuredResults.hidden=!featured.length;
+ if(state!=="ready"){results.append(node("div",t[state]||t.error,"empty"));return}if(!shown.length){results.hidden=true;featuredResults.hidden=true;return}results.hidden=!regular.length;featuredResults.hidden=!featured.length;
  for(const b of shown){
   const card=node("article",null,"card"+(b.featured?" featured-business":""));if(b.featured)card.append(node("small",lang==="es"?"NEGOCIO DESTACADO":"FEATURED BUSINESS","featured-label"));card.append(node("h3",b.name),node("p",[b.category,b.city,lang==="en"?b.county+" County":"Condado de "+b.county].filter(Boolean).join(" · "),"muted"));
-  if(b.description)card.append(node("p",b.description,"muted"));if(Array.isArray(b.service_counties)&&b.service_counties.length)card.append(node("p",lang==="es"?"Servicios en "+b.service_counties.join(", ")+" · En línea y por teléfono":"Serving "+b.service_counties.join(", ")+" counties · Online and by phone","muted"));if(b.contact)card.append(node("p",b.contact,"muted"));if(b.phone){const phone=node("a",b.phone);phone.href="tel:"+b.phone.replace(/[^+\d]/g,"");card.append(phone)}if(b.verification_status==="owner_confirmed")card.append(node("small",lang==="es"?"Información confirmada por el propietario; no verificada independientemente":"Owner-confirmed information; not independently verified","tag"));if(b.website&&/^https:\/\//i.test(b.website)){const link=node("a",t.website);link.href=b.website;link.rel="noreferrer";card.append(link)}if(b.featured===true)featuredResults.append(card);
+  if(b.description)card.append(node("p",b.description,"muted"));if(Array.isArray(b.service_counties)&&b.service_counties.length)card.append(node("p",lang==="es"?"Servicios en "+b.service_counties.join(", ")+" · En línea y por teléfono":"Serving "+b.service_counties.join(", ")+" counties · Online and by phone","muted"));if(b.contact)card.append(node("p",b.contact,"muted"));if(b.phone){const phone=node("a",b.phone);phone.href="tel:"+b.phone.replace(/[^+\d]/g,"");card.append(phone)}if(b.verification_status==="owner_confirmed")card.append(node("small",lang==="es"?"Información confirmada por el propietario; no verificada independientemente":"Owner-confirmed information; not independently verified","tag"));if(b.website&&/^https:\/\//i.test(b.website)){const link=node("a",t.website);link.href=b.website;link.rel="noreferrer";card.append(link)}(b.featured===true?featuredResults:results).append(card);
  }
- renderPublicRecords();
+
 }
 function translate(){
- byId("public-records-title").textContent=lang==="es"?"Otros negocios, A–Z":"Other businesses, A–Z";byId("public-records-notice").textContent=lang==="es"?"Negocios adicionales y registros públicos, ordenados alfabéticamente. El estado de cada ficha se identifica por separado.":"Additional businesses and public-record candidates, alphabetically. Each listing retains its own verification status.";
+ 
  const t=langCopy[lang],old=cat.value;
  document.documentElement.lang=lang;document.title=t.title+" | Discover Coryell";
  document.querySelectorAll("[data-copy]").forEach(e=>e.textContent=t[e.dataset.copy]||({intro:lang==="es"?"Explore negocios por orden alfabético. Las fichas confirmadas por propietarios se identifican claramente.":"Browse businesses alphabetically. Owner-confirmed listings are clearly identified."})[e.dataset.copy]||"");
@@ -41,15 +41,3 @@ fetch("./data/approved-businesses.json",{cache:"no-store"}).then(r=>{if(!r.ok)th
  state="ready";translate();
 }).catch(()=>{state="error";render()});
 
-function renderPublicRecords(){
- const target=byId("public-records-results");if(!target)return;
- const term=norm(q.value).trim(),order=new Intl.Collator(lang,{sensitivity:"base",numeric:true});
- const shown=publicEntries.concat(entries.filter(b=>b.featured!==true)).filter(b=>(!term||norm([b.name,b.category,b.city,b.description].join(" ")).includes(term))&&(!county.value||b.county===county.value||b.service_counties?.includes(county.value))&&(!cat.value||b.category===cat.value)).sort((a,b)=>order.compare(a.name,b.name));const publicCount=shown.filter(b=>b.verification_status==="public_record").length;
- byId("public-records-count").textContent=publicState==="ready"?(lang==="es"?publicCount+" registros públicos · "+(shown.length-publicCount)+" fichas adicionales":publicCount+" public-record candidates · "+(shown.length-publicCount)+" additional business listings"):"";
- target.replaceChildren();if(publicState==="error"){target.append(node("p",lang==="es"?"Los registros públicos no están disponibles.":"Public-record feed is not available.","empty"));return}
- if(publicState!=="ready"){target.append(node("p",lang==="es"?"Cargando…":"Loading…","empty"));return}
- if(!shown.length){target.append(node("p",lang==="es"?"No hay registros que coincidan.":"No matching public records.","empty"));return}
- const limit=100;for(const b of shown.slice(0,limit)){const card=node("article",null,"card");card.append(node("strong",b.name),node("span",[b.category,b.city,b.county].filter(Boolean).join(" · "),"muted"));if(b.verification_status==="public_record")card.append(node("small",lang==="es"?"Estado operativo sin confirmar":"Operating status not confirmed","tag"));else if(b.verification_status==="owner_confirmed")card.append(node("small",lang==="es"?"Confirmado por propietario":"Owner-confirmed","tag"));else card.append(node("small",lang==="es"?"Ficha verificada":"Verified listing","tag"));if(b.description)card.append(node("p",b.description,"muted"));if(b.phone){const a=node("a",b.phone);a.href="tel:"+b.phone.replace(/[^+\d]/g,"");card.append(a)}if(b.website&&/^https:\/\//i.test(b.website)){const a=node("a",lang==="es"?"Sitio web":"Business website");a.href=b.website;a.rel="noreferrer";card.append(a)}target.append(card)}
- if(shown.length>limit)target.append(node("p",(lang==="es"?"Mostrando los primeros ":"Showing the first ")+limit+(lang==="es"?" resultados. Use los filtros para reducir la lista.":" results. Use filters to narrow the list."),"muted"));
-}
-fetch("./data/public-records.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Unavailable");return r.json()}).then(d=>{publicEntries=Array.isArray(d.businesses)?d.businesses.filter(b=>b&&b.public_approved===true&&b.verification_status==="public_record"&&b.operating_status==="unconfirmed"&&typeof b.name==="string"&&b.name.trim()&&["Coryell","Bell","Lampasas"].includes(b.county)):[];publicState="ready";translate()}).catch(()=>{publicState="error";renderPublicRecords()});
