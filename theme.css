@@ -22,3 +22,12 @@
 :root[data-theme="dark"] .atlas .directory-preview .directory-preview-link{background:#ffd76b;color:#13294b;border-color:#ffd76b}
 :root[data-theme="dark"] .atlas .directory-preview .directory-preview-link:hover,:root[data-theme="dark"] .atlas .directory-preview .directory-preview-link:focus-visible{background:#ffe59b;color:#10213c}
 :root[data-theme="dark"] .logo-hero .eyebrow,:root[data-theme="dark"] .destination-intro .eyebrow{color:#ffda78}
+
+/* Hero text and destination contrast, independent of stored theme. */
+:root[data-theme="dark"] .welcome-copy .hero-subtitle,:root[data-theme="dark"] .welcome-copy p:not(.hero-subtitle){color:#edf4ff}
+:root[data-theme="dark"] .cove-chapter,:root[data-theme="dark"] .beyond-chapter{color:#152d52}
+:root[data-theme="dark"] .cove-chapter h2,:root[data-theme="dark"] .beyond-chapter h2,:root[data-theme="dark"] .cove-chapter h3,:root[data-theme="dark"] .beyond-chapter h3{color:#12294c}
+:root[data-theme="dark"] .cove-chapter .dest-lede,:root[data-theme="dark"] .beyond-chapter .dest-lede,:root[data-theme="dark"] .cove-chapter p,:root[data-theme="dark"] .beyond-chapter p{color:#294361}
+:root[data-theme="dark"] .cove-chapter .page-disclosure,:root[data-theme="dark"] .beyond-chapter .page-disclosure{background:#1b3155;color:#fff}
+:root[data-theme="dark"] .cove-chapter .page-disclosure>summary,:root[data-theme="dark"] .beyond-chapter .page-disclosure>summary{color:#fff}
+:root[data-theme="dark"] .cove-chapter .page-disclosure .disclosure-body,:root[data-theme="dark"] .beyond-chapter .page-disclosure .disclosure-body{background:#f7faff;color:#193454}
