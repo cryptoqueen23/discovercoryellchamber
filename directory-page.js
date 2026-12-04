@@ -16,8 +16,27 @@ function render(){
  results.replaceChildren();const featuredResults=byId("featured-results");featuredResults.replaceChildren();
  if(state!=="ready"){results.append(node("div",t[state]||t.error,"empty"));return}if(!featured.length&&!regular.length){results.hidden=true;featuredResults.hidden=true;return}results.hidden=!regular.length;featuredResults.hidden=!featured.length;
  for(const b of featured.concat(regular.slice(0,100))){
-  const card=node("article",null,"card"+(b.featured?" featured-business":""));if(b.featured)card.append(node("small",lang==="es"?"NEGOCIO DESTACADO":"FEATURED BUSINESS","featured-label"));const heading=node("h3");if(b.website&&/^https:\/\//i.test(b.website)){const titleLink=node("a",b.name,"business-title-link");titleLink.href=b.website;titleLink.target="_blank";titleLink.rel="noopener noreferrer";heading.append(titleLink);card.classList.add("has-website");card.tabIndex=0;card.setAttribute("role","link");card.setAttribute("aria-label",(lang==="es"?"Abrir sitio web de ":"Visit website for ")+b.name);card.addEventListener("click",e=>{if(e.target.closest("a,button"))return;window.open(b.website,"_blank","noopener,noreferrer")});card.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target===card){e.preventDefault();window.open(b.website,"_blank","noopener,noreferrer")}})}else heading.textContent=b.name;card.append(heading,node("p",[b.category,b.city,lang==="en"?b.county+" County":"Condado de "+b.county].filter(Boolean).join(" · "),"muted"));
-  if(b.description)card.append(node("p",b.description,"muted"));if(Array.isArray(b.service_counties)&&b.service_counties.length)card.append(node("p",lang==="es"?"Servicios en "+b.service_counties.join(", ")+" · En línea y por teléfono":"Serving "+b.service_counties.join(", ")+" counties · Online and by phone","muted"));if(b.contact)card.append(node("p",b.contact,"muted"));if(b.phone){const phone=node("a",b.phone);phone.href="tel:"+b.phone.replace(/[^+\d]/g,"");card.append(phone)}if(b.verification_status==="public_record")card.append(node("small",lang==="es"?"Estado operativo sin confirmar":"Operating status not confirmed","tag"));if(b.verification_status==="owner_confirmed")card.append(node("small",lang==="es"?"Información confirmada por el propietario; no verificada independientemente":"Owner-confirmed information; not independently verified","tag"));if(b.website&&/^https:\/\//i.test(b.website)){const link=node("a",t.website);link.href=b.website;link.target="_blank";link.rel="noopener noreferrer";card.append(link)}(b.featured===true?featuredResults:results).append(card);
+  const card=node("article",null,"card"+(b.featured?" featured-business":""));
+  if(b.featured)card.append(node("small",lang==="es"?"NEGOCIO DESTACADO":"FEATURED BUSINESS","featured-label"));
+  const summary=node("button",null,"business-summary");summary.type="button";summary.setAttribute("aria-expanded","false");
+  const title=node("strong",b.name),meta=node("span",[b.category,b.city,b.county].filter(Boolean).join(" · "),"muted"),chevron=node("span","⌄","business-chevron");
+  summary.append(title,meta,chevron);card.append(summary);
+  const detail=node("div",null,"business-detail");detail.hidden=true;
+  if(b.description)detail.append(node("p",b.description));
+  if(Array.isArray(b.service_counties)&&b.service_counties.length)detail.append(node("p",(lang==="es"?"Atiende: ":"Serves: ")+b.service_counties.join(", ")+" · Online and by phone","muted"));
+  if(b.contact&&norm(b.contact)!==norm(b.name))detail.append(node("p",b.contact,"muted"));
+  const actions=node("div",null,"business-actions");
+  if(b.phone){const a=node("a",lang==="es"?"☎ Llamar":"☎ Call","business-action");a.href="tel:"+b.phone.replace(/[^+\\d]/g,"");actions.append(a)}
+  const address=b.public_business_address||b.public_address;
+  if(address&&b.physical_location_verified===true){const a=node("a",lang==="es"?"⌖ Mapa":"⌖ Map","business-action");a.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(address);a.target="_blank";a.rel="noopener noreferrer";actions.append(a)}
+  if(b.website&&/^https:\\/\\//i.test(b.website)){const a=node("a",lang==="es"?"↗ Sitio web":"↗ Website","business-action");a.href=b.website;a.target="_blank";a.rel="noopener noreferrer";actions.append(a)}
+  if(actions.childElementCount)detail.append(actions);
+  if(b.phone)detail.append(node("p",b.phone,"muted"));
+  if(b.verification_status==="public_record")detail.append(node("small",lang==="es"?"Estado operativo sin confirmar":"Operating status not confirmed","tag"));
+  if(b.verification_status==="owner_confirmed")detail.append(node("small",lang==="es"?"Información proporcionada por el propietario":"Owner-provided information","tag"));
+  if(!actions.childElementCount)detail.append(node("p",lang==="es"?"Datos de contacto aún no verificados":"Contact details not yet verified","muted"));
+  summary.addEventListener("click",()=>{detail.hidden=!detail.hidden;summary.setAttribute("aria-expanded",String(!detail.hidden))});
+  card.append(detail);(b.featured===true?featuredResults:results).append(card);
  }
  if(regular.length>100)results.append(node("p",lang==="es"?"Mostrando 100 de "+regular.length+" negocios. Use los filtros para buscar más.":"Showing 100 of "+regular.length+" businesses. Use search or filters to find more.","muted"));
 }
