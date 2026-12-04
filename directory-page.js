@@ -37,7 +37,7 @@ byId("language").onclick=()=>{lang=lang==="en"?"es":"en";try{localStorage.setIte
 [q,county,cat].forEach(el=>el.addEventListener("input",render));
 translate();
 fetch("./data/approved-businesses.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Data unavailable");return r.json()}).then(d=>{
- entries=Array.isArray(d.businesses)?d.businesses.filter(b=>b&&b.public_approved===true&&["verified","owner_confirmed"].includes(b.verification_status)&&typeof b.name==="string"&&b.name.trim()&&["Coryell","Bell","Lampasas"].includes(b.county)):[];
+ entries=Array.isArray(d.businesses)?d.businesses.filter(b=>b&&b.public_approved===true&&["verified","owner_confirmed","public_source_confirmed"].includes(b.verification_status)&&typeof b.name==="string"&&b.name.trim()&&["Coryell","Bell","Lampasas"].includes(b.county)):[];
  state="ready";translate();
 }).catch(()=>{state="error";render()});
 
