@@ -31,3 +31,7 @@
 :root[data-theme="dark"] .cove-chapter .page-disclosure,:root[data-theme="dark"] .beyond-chapter .page-disclosure{background:#1b3155;color:#fff}
 :root[data-theme="dark"] .cove-chapter .page-disclosure>summary,:root[data-theme="dark"] .beyond-chapter .page-disclosure>summary{color:#fff}
 :root[data-theme="dark"] .cove-chapter .page-disclosure .disclosure-body,:root[data-theme="dark"] .beyond-chapter .page-disclosure .disclosure-body{background:#f7faff;color:#193454}
+
+/* Legal formation notice: show exactly one language even when older scripts are cached. */
+#chcc-formation-notice p[hidden]{display:none!important}
+html:lang(en) #chcc-formation-notice p[lang="es"],html:lang(es) #chcc-formation-notice p[lang="en"]{display:none!important}
