@@ -43,3 +43,22 @@ html:lang(en) #chcc-formation-notice p[lang="es"],html:lang(es) #chcc-formation-
 :root[data-theme="dark"] .destination-nav a:hover>span:first-child,:root[data-theme="dark"] .destination-nav a:focus-visible>span:first-child{color:#102548!important}
 :root[data-theme="dark"] .logo-welcome .outline.dark,:root[data-theme="dark"] .logo-welcome .outline.dark:visited{color:#fff!important;border-color:#9cb7e6!important;background:#203b68!important}
 :root[data-theme="dark"] .logo-welcome .outline.dark:hover,:root[data-theme="dark"] .logo-welcome .outline.dark:focus-visible{color:#12294c!important;background:#ffdc82!important;border-color:#ffdc82!important}
+
+/* Dark theme systematic contrast pass: explicitly style every major surface. */
+:root[data-theme="dark"] .logo-welcome{background:linear-gradient(130deg,#12233f,#193457);color:#f3f7ff}
+:root[data-theme="dark"] .logo-welcome h1,:root[data-theme="dark"] .logo-welcome h2,:root[data-theme="dark"] .logo-welcome h3{color:#fff}
+:root[data-theme="dark"] .welcome-copy .eyebrow,:root[data-theme="dark"] .destination-intro .eyebrow,:root[data-theme="dark"] .roots .eyebrow,:root[data-theme="dark"] .atlas .eyebrow{color:#ffda78}
+:root[data-theme="dark"] .destination-intro,:root[data-theme="dark"] .roots,:root[data-theme="dark"] .gates-chapter,:root[data-theme="dark"] .atlas,:root[data-theme="dark"] #calendar,:root[data-theme="dark"] #business,:root[data-theme="dark"] #notifications{background:#101e36;color:#edf4ff}
+:root[data-theme="dark"] .destination-intro h2,:root[data-theme="dark"] .roots h2,:root[data-theme="dark"] .gates-chapter h2,:root[data-theme="dark"] .atlas h2,:root[data-theme="dark"] #calendar h2,:root[data-theme="dark"] #business h2,:root[data-theme="dark"] #notifications h2{color:#fff}
+:root[data-theme="dark"] .destination-intro p,:root[data-theme="dark"] .roots-copy p,:root[data-theme="dark"] .gates-chapter .dest-lede,:root[data-theme="dark"] .atlas>div>p,:root[data-theme="dark"] #calendar p,:root[data-theme="dark"] #business p,:root[data-theme="dark"] #notifications p{color:#dce7f8}
+:root[data-theme="dark"] .destination-nav{background:#192a47;border:1px solid #536b90;border-radius:12px;padding:.6rem}
+:root[data-theme="dark"] .destination-nav a{background:#243b60;border-radius:8px;text-decoration:none}
+:root[data-theme="dark"] .destination-nav a:hover,:root[data-theme="dark"] .destination-nav a:focus-visible{background:#ffe39b}
+:root[data-theme="dark"] .roots .outline.dark,:root[data-theme="dark"] .roots .outline.dark:visited{color:#fff;background:#203b68;border-color:#9cb7e6}
+:root[data-theme="dark"] .roots .outline.dark:hover{background:#ffdc82;color:#12294c}
+:root[data-theme="dark"] .cove-chapter,:root[data-theme="dark"] .beyond-chapter{background:#dce9f9;color:#12294c}
+:root[data-theme="dark"] .cove-chapter .eyebrow,:root[data-theme="dark"] .beyond-chapter .eyebrow{color:#21467c}
+:root[data-theme="dark"] .cove-chapter .dest-lede,:root[data-theme="dark"] .beyond-chapter .dest-lede{color:#263f61}
+:root[data-theme="dark"] .page-disclosure>summary{color:#fff}
+:root[data-theme="dark"] .page-disclosure .disclosure-body{color:#edf4ff}
+:root[data-theme="dark"] .directory-preview{color:#edf4ff}
