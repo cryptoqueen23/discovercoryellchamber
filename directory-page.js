@@ -11,7 +11,12 @@ const norm=v=>String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLo
 const recordKey=b=>[norm(b.name).replace(/[^a-z0-9]/g,""),norm(b.city),norm(b.county)].join("|");
 function render(){
  const t=langCopy[lang],term=norm(q.value).trim(),order=new Intl.Collator(lang,{sensitivity:"base",numeric:true});
- const matches=b=>(!term||norm([b.name,b.category,b.city,b.description].join(" ")).includes(term))&&(!county.value||b.county===county.value||b.service_counties?.includes(county.value))&&(!cat.value||b.category===cat.value);
+ const tokens=term.split(/\\s+/).filter(Boolean);
+ const matches=b=>{
+  const hay=norm([b.name,b.category,b.city,b.county,b.description,b.contact,b.phone,...(b.search_terms||[])].filter(Boolean).join(" "));
+  const textMatch=!tokens.length||tokens.every(word=>hay.includes(word));
+  return textMatch&&(!county.value||b.county===county.value||b.service_counties?.includes(county.value))&&(!cat.value||b.category===cat.value);
+ };
  const approved=entries.filter(matches),featured=approved.filter(b=>b.featured===true);
  const approvedKeys=new Set(entries.map(recordKey));
  const regular=approved.filter(b=>b.featured!==true).concat(publicEntries.filter(b=>!approvedKeys.has(recordKey(b))&&matches(b))).sort((a,b)=>order.compare(a.name,b.name));
