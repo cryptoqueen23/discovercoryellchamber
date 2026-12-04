@@ -272,3 +272,13 @@ input::placeholder{color:#526d95}
 .atlas .directory-preview .directory-preview-link{background:#214581;color:#fff;border:2px solid #214581;min-height:48px;padding:.75rem 1rem;max-width:100%;text-align:center;white-space:normal}
 .atlas .directory-preview .directory-preview-link:hover,.atlas .directory-preview .directory-preview-link:focus-visible{background:#173563;color:#fff}
 @media(max-width:520px){.atlas .directory-preview{padding:1.2rem}.atlas .directory-preview .directory-preview-link{width:100%}}
+
+/* Contrast repair: pale destination panels must never inherit white dark-mode text. */
+.cove-chapter,.beyond-chapter{color:#152d52}
+.cove-chapter h2,.beyond-chapter h2,.cove-chapter h3,.beyond-chapter h3{color:#12294c}
+.cove-chapter .dest-lede,.beyond-chapter .dest-lede,.cove-chapter p,.beyond-chapter p{color:#294361}
+.cove-chapter .eyebrow,.beyond-chapter .eyebrow{color:#244c8b}
+.cove-chapter .page-disclosure,.beyond-chapter .page-disclosure{color:#f4f8ff;background:#1b3155;border-color:#7a90b4}
+.cove-chapter .page-disclosure>summary,.beyond-chapter .page-disclosure>summary{color:#fff}
+.cove-chapter .page-disclosure .disclosure-body,.beyond-chapter .page-disclosure .disclosure-body{background:#f7faff;color:#193454}
+.cove-chapter .page-disclosure .disclosure-body p,.beyond-chapter .page-disclosure .disclosure-body p{color:#294361}
