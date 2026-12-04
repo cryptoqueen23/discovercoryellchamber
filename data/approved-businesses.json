@@ -27,7 +27,7 @@
       "category": "Finance and insurance",
       "website": "https://www.phoenixsecuritas.com/",
       "phone": "512-387-2748",
-      "description": "Life insurance and private health insurance; online and by phone",
+      "description": "Life insurance, private health insurance and supplemental accident insurance; online and by phone. Product availability and eligibility vary.",
       "verification_status": "owner_confirmed",
       "public_approved": true,
       "operating_status": "owner_reported",
@@ -38,7 +38,17 @@
         "Bell",
         "Lampasas"
       ],
-      "service_delivery": "Online and by phone"
+      "service_delivery": "Online and by phone",
+      "search_terms": [
+        "life insurance",
+        "health insurance",
+        "accident insurance",
+        "supplemental accident insurance",
+        "seguro de vida",
+        "seguro de salud",
+        "seguro de accidentes",
+        "Phoenix Securitas Premium"
+      ]
     },
     {
       "name": "Phoenix Tech",
@@ -57,7 +67,20 @@
         "Bell",
         "Lampasas"
       ],
-      "service_delivery": "Online and by phone"
+      "service_delivery": "Online and by phone",
+      "search_terms": [
+        "website development",
+        "web development",
+        "websites development",
+        "website design",
+        "web design",
+        "app development",
+        "software development",
+        "desarrollo web",
+        "desarrollo de sitios web",
+        "Marimer Cruz-Nieves",
+        "512-387-2748"
+      ]
     },
     {
       "name": "Marimer Cruz-Nieves | Crypto Consultant",
@@ -75,7 +98,22 @@
         "Bell",
         "Lampasas"
       ],
-      "service_delivery": "Online and by phone"
+      "service_delivery": "Online and by phone",
+      "contact": "Marimer Cruz-Nieves",
+      "search_terms": [
+        "crypto",
+        "cryptocurrency",
+        "crypto consulting",
+        "cryptocurrency consulting",
+        "bitcoin",
+        "blockchain",
+        "web3",
+        "digital assets",
+        "criptomonedas",
+        "consultora de criptomonedas",
+        "Marimer Cruz-Nieves",
+        "512-387-2748"
+      ]
     },
     {
       "name": "1st Edition Book Store",
