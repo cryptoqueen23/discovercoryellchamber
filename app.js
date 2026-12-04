@@ -206,7 +206,7 @@ function initLogoMotion(){
   video.defaultMuted=true;video.muted=true;
   if(!video.hasAttribute("src")||video.error){
    video.poster=still.currentSrc||still.getAttribute("src");
-   video.src=video.dataset.src;
+   video.src=video.dataset.src||"./hero-logo.mp4";
   }else if(restart){
    try{video.currentTime=0}catch{}
   }
