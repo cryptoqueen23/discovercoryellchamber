@@ -12,13 +12,13 @@ function render(){
  renderPublicRecords();
  const t=langCopy[lang],term=norm(q.value).trim(),order=new Intl.Collator(lang,{sensitivity:"base",numeric:true});
  const shown=entries.filter(b=>(!term||norm([b.name,b.category,b.city,b.description].join(" ")).includes(term))&&(!county.value||b.county===county.value)&&(!cat.value||b.category===cat.value)).sort((a,b)=>order.compare(a.name,b.name));
- const showOwner=(!county.value||county.value==="Coryell")&&(!cat.value||cat.value==="Insurance")&&ownerBusinessMatches(q.value);byId("owner-submitted").hidden=!showOwner;
- byId("count").textContent=state==="ready"?(lang==="en"?shown.length+" approved "+(shown.length===1?"listing":"listings"):shown.length+" "+(shown.length===1?"ficha aprobada":"fichas aprobadas")):"";
+ 
+ byId("count").textContent=state==="ready"?(lang==="en"?shown.length+" directory "+(shown.length===1?"listing":"listings"):shown.length+" "+(shown.length===1?"ficha":"fichas")):"";
  results.replaceChildren();
  if(state!=="ready"||!shown.length){results.append(node("div",state!=="ready"?t[state]:entries.length?t.noMatch:t.empty,"empty"));return}
  for(const b of shown){
   const card=node("article",null,"card");card.append(node("h3",b.name),node("p",[b.category,b.city,lang==="en"?b.county+" County":"Condado de "+b.county].filter(Boolean).join(" · "),"muted"));
-  if(b.website&&/^https:\/\//i.test(b.website)){const link=node("a",t.website);link.href=b.website;link.rel="noreferrer";card.append(link)}results.append(card);
+  if(b.verification_status==="owner_confirmed")card.append(node("small",lang==="es"?"Información confirmada por el propietario; no verificada independientemente":"Owner-confirmed information; not independently verified","tag"));if(b.website&&/^https:\/\//i.test(b.website)){const link=node("a",t.website);link.href=b.website;link.rel="noreferrer";card.append(link)}results.append(card);
  }
 }
 function translate(){
@@ -31,13 +31,13 @@ function translate(){
  const values=[...new Set(["Insurance",...[...entries,...publicEntries].map(b=>b.category).filter(Boolean)])].sort(order.compare);
  cat.replaceChildren(new Option(t.categories,""),...values.map(v=>new Option(v,v)));cat.value=values.includes(old)?old:"";
  const button=byId("language");button.lang=lang==="en"?"es":"en";button.textContent=lang==="en"?"Español":"English";button.hidden=false;
- renderOwnerBusiness(byId("phoenix-securitas"),lang);render();
+ render();
 }
 byId("language").onclick=()=>{lang=lang==="en"?"es":"en";try{localStorage.setItem("dc-lang",lang);url.searchParams.set("lang",lang);history.replaceState(null,"",url)}catch{}translate()};
 [q,county,cat].forEach(el=>el.addEventListener("input",render));
 translate();
 fetch("./data/approved-businesses.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Data unavailable");return r.json()}).then(d=>{
- entries=Array.isArray(d.businesses)?d.businesses.filter(b=>b&&b.public_approved===true&&b.verification_status==="verified"&&typeof b.name==="string"&&b.name.trim()&&["Coryell","Bell","Lampasas"].includes(b.county)):[];
+ entries=Array.isArray(d.businesses)?d.businesses.filter(b=>b&&b.public_approved===true&&["verified","owner_confirmed"].includes(b.verification_status)&&typeof b.name==="string"&&b.name.trim()&&["Coryell","Bell","Lampasas"].includes(b.county)):[];
  state="ready";translate();
 }).catch(()=>{state="error";render()});
 
