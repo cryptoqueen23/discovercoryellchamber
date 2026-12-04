@@ -70,3 +70,12 @@ html:lang(en) #chcc-formation-notice p[lang="es"],html:lang(es) #chcc-formation-
 :root[data-theme="dark"] #cove-stories .card .eyebrow,:root[data-theme="dark"] #gates-stories .card .eyebrow,:root[data-theme="dark"] #county-stories .card .eyebrow{color:#ffdb82!important}
 :root[data-theme="dark"] #cove-stories .card a,:root[data-theme="dark"] #gates-stories .card a,:root[data-theme="dark"] #county-stories .card a{color:#ffdc82!important;text-decoration:underline;text-underline-offset:3px}
 :root[data-theme="dark"] #cove-stories .card a:focus-visible,:root[data-theme="dark"] #gates-stories .card a:focus-visible,:root[data-theme="dark"] #county-stories .card a:focus-visible{outline:3px solid #ffdc82;outline-offset:4px}
+
+/* Site policies and remaining dark-mode labels: readable and language-specific. */
+#site-policies{flex:1 1 100%;width:100%;border-top:1px solid #7b91b5;padding:1.3rem 0;color:#f0f5ff}
+#site-policies .policy-language{max-width:70rem}
+#site-policies h2{font:700 1.3rem/1.4 system-ui,sans-serif;color:#ffdc82;margin:1.1rem 0 .35rem}
+#site-policies p{color:#edf3ff;line-height:1.65;margin:.3rem 0 1.1rem}
+html:lang(en) #site-policies [lang="es"],html:lang(es) #site-policies [lang="en"]{display:none!important}
+:root[data-theme="dark"] .eyebrow:not(.hero .eyebrow):not(.cove-chapter .eyebrow):not(.beyond-chapter .eyebrow){color:#ffda78}
+:root[data-theme="dark"] .ask-card .suggestions button{color:#f5f8ff;border-color:#a6b8d7}
