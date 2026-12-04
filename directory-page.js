@@ -11,13 +11,13 @@ const norm=v=>String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLo
 function render(){
  renderPublicRecords();
  const t=langCopy[lang],term=norm(q.value).trim(),order=new Intl.Collator(lang,{sensitivity:"base",numeric:true});
- const shown=entries.filter(b=>(!term||norm([b.name,b.category,b.city,b.description].join(" ")).includes(term))&&(!county.value||b.county===county.value)&&(!cat.value||b.category===cat.value)).sort((a,b)=>order.compare(a.name,b.name));
+ const shown=entries.filter(b=>(!term||norm([b.name,b.category,b.city,b.description].join(" ")).includes(term))&&(!county.value||b.county===county.value)&&(!cat.value||b.category===cat.value)).sort((a,b)=>(Number(Boolean(b.featured))-Number(Boolean(a.featured)))||order.compare(a.name,b.name));
  
  byId("count").textContent=state==="ready"?(lang==="en"?shown.length+" directory "+(shown.length===1?"listing":"listings"):shown.length+" "+(shown.length===1?"ficha":"fichas")):"";
  results.replaceChildren();
  if(state!=="ready"||!shown.length){results.append(node("div",state!=="ready"?t[state]:entries.length?t.noMatch:t.empty,"empty"));return}
  for(const b of shown){
-  const card=node("article",null,"card");card.append(node("h3",b.name),node("p",[b.category,b.city,lang==="en"?b.county+" County":"Condado de "+b.county].filter(Boolean).join(" · "),"muted"));
+  const card=node("article",null,"card"+(b.featured?" featured-business":""));if(b.featured)card.append(node("small",lang==="es"?"NEGOCIO DESTACADO":"FEATURED BUSINESS","featured-label"));card.append(node("h3",b.name),node("p",[b.category,b.city,lang==="en"?b.county+" County":"Condado de "+b.county].filter(Boolean).join(" · "),"muted"));
   if(b.verification_status==="owner_confirmed")card.append(node("small",lang==="es"?"Información confirmada por el propietario; no verificada independientemente":"Owner-confirmed information; not independently verified","tag"));if(b.website&&/^https:\/\//i.test(b.website)){const link=node("a",t.website);link.href=b.website;link.rel="noreferrer";card.append(link)}results.append(card);
  }
 }
@@ -28,7 +28,7 @@ function translate(){
  document.querySelectorAll("[data-copy]").forEach(e=>e.textContent=t[e.dataset.copy]||({intro:lang==="es"?"Explore negocios por orden alfabético. Las fichas confirmadas por propietarios se identifican claramente.":"Browse businesses alphabetically. Owner-confirmed listings are clearly identified."})[e.dataset.copy]||"");
  q.placeholder=t.placeholder;county.options[0].textContent=t.counties;byId("back").href="./index.html?lang="+lang+"#directory";
  const order=new Intl.Collator(lang,{sensitivity:"base",numeric:true});
- const values=[...new Set(["Insurance",...[...entries,...publicEntries].map(b=>b.category).filter(Boolean)])].sort(order.compare);
+ const values=[...new Set([...entries,...publicEntries].map(b=>b.category).filter(Boolean))].sort(order.compare);
  cat.replaceChildren(new Option(t.categories,""),...values.map(v=>new Option(v,v)));cat.value=values.includes(old)?old:"";
  const button=byId("language");button.lang=lang==="en"?"es":"en";button.textContent=lang==="en"?"Español":"English";button.hidden=false;
  render();
