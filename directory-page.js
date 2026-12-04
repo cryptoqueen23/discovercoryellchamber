@@ -26,10 +26,10 @@ function render(){
   if(Array.isArray(b.service_counties)&&b.service_counties.length)detail.append(node("p",(lang==="es"?"Atiende: ":"Serves: ")+b.service_counties.join(", ")+" · Online and by phone","muted"));
   if(b.contact&&norm(b.contact)!==norm(b.name))detail.append(node("p",b.contact,"muted"));
   const actions=node("div",null,"business-actions");
-  if(b.phone){const a=node("a",lang==="es"?"☎ Llamar":"☎ Call","business-action");a.href="tel:"+b.phone.replace(/[^+\\d]/g,"");actions.append(a)}
+  if(b.phone){const a=node("a",lang==="es"?"☎ Llamar":"☎ Call","business-action");a.href="tel:"+b.phone.replace(/[^+\d]/g,"");actions.append(a)}
   const address=b.public_business_address||b.public_address;
   if(address&&b.physical_location_verified===true){const a=node("a",lang==="es"?"⌖ Mapa":"⌖ Map","business-action");a.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(address);a.target="_blank";a.rel="noopener noreferrer";actions.append(a)}
-  if(b.website&&/^https:\\/\\//i.test(b.website)){const a=node("a",lang==="es"?"↗ Sitio web":"↗ Website","business-action");a.href=b.website;a.target="_blank";a.rel="noopener noreferrer";actions.append(a)}
+  if(b.website&&b.website.startsWith("https://")){const a=node("a",lang==="es"?"↗ Sitio web":"↗ Website","business-action");a.href=b.website;a.target="_blank";a.rel="noopener noreferrer";actions.append(a)}
   if(actions.childElementCount)detail.append(actions);
   if(b.phone)detail.append(node("p",b.phone,"muted"));
   if(b.verification_status==="public_record")detail.append(node("small",lang==="es"?"Estado operativo sin confirmar":"Operating status not confirmed","tag"));
