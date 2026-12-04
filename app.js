@@ -100,7 +100,7 @@ function reply(q){
   for(const item of selected){const [,title,,url]=rowOf(item);const p=node("p");p.append(link(title,url));a.append(p)}
   return;
  }
- const insuranceSearch=/\\b(?:life insurance|health insurance|accident insurance|seguro de vida|seguro de salud|seguro medico|seguro de accidentes|seguros de vida|seguros de salud|seguros de accidentes)\\b/.test(t);
+ const insuranceSearch=/\b(?:life insurance|health insurance|accident insurance|insurance|seguro de vida|seguro de salud|seguro medico|seguro de accidentes|seguros de vida|seguros de salud|seguros de accidentes|seguros)\b/.test(t);
  if(insuranceSearch){
   const ul=node("ul",null,"records");const li=node("li",null,"record");li.classList.add("featured-insurance-result");
   li.append(node("small",lang==="es"?"Ficha destacada · Información proporcionada por el negocio":"Featured listing · Owner-provided information"),node("strong","Phoenix Securitas"));
