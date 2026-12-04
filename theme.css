@@ -14,3 +14,11 @@
 /* Compact header lightbulb control */
 #theme-toggle{width:44px;min-width:44px;max-width:44px;height:44px;min-height:44px;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:1.3rem;line-height:1;flex:0 0 44px}
 @media(max-width:700px){#theme-toggle{width:40px;min-width:40px;max-width:40px;height:40px;min-height:40px;padding:0;font-size:1.15rem;flex:0 0 40px}}
+
+/* Explicit dark-mode contrast for the homepage directory preview. */
+:root[data-theme="dark"] .atlas .directory-preview{background:#192a47;color:#edf3ff;border-color:#7187aa;box-shadow:0 8px 24px #0005}
+:root[data-theme="dark"] .atlas .directory-preview h3{color:#fff}
+:root[data-theme="dark"] .atlas .directory-preview p{color:#e0e9f9}
+:root[data-theme="dark"] .atlas .directory-preview .directory-preview-link{background:#ffd76b;color:#13294b;border-color:#ffd76b}
+:root[data-theme="dark"] .atlas .directory-preview .directory-preview-link:hover,:root[data-theme="dark"] .atlas .directory-preview .directory-preview-link:focus-visible{background:#ffe59b;color:#10213c}
+:root[data-theme="dark"] .logo-hero .eyebrow,:root[data-theme="dark"] .destination-intro .eyebrow{color:#ffda78}
