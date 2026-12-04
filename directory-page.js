@@ -4,11 +4,12 @@ const langCopy={
  es:{home:"Inicio de Discover Coryell",title:"Directorio de negocios",subtitle:"Directorio independiente de CHCC para los condados de Coryell, Bell y Lampasas",search:"Buscar negocios",placeholder:"Nombre o servicio",county:"Condado",counties:"Todos los condados",category:"Categoría",categories:"Todas las categorías",approved:"Fichas aprobadas, A–Z",website:"Sitio oficial del negocio",loading:"Cargando fichas aprobadas…",error:"Las fichas aprobadas no están disponibles en este momento.",noMatch:"No hay negocios aprobados que coincidan con estos filtros.",empty:"La verificación está en curso. Todavía no hay negocios aprobados para publicación.",footer:"CHCC es una iniciativa independiente en formación. Aún no está constituida como corporación sin fines de lucro en Texas ni reconocida como exenta de impuestos federales. No se aceptan cuotas, patrocinios ni donaciones."}
 };
 const byId=id=>document.getElementById(id),q=byId("q"),county=byId("county"),cat=byId("category"),results=byId("results");
-let lang="en",entries=[],state="loading";
+let lang="en",entries=[],publicEntries=[],state="loading",publicState="loading";
 const url=new URL(location.href);try{const selected=url.searchParams.get("lang");lang=selected==="en"||selected==="es"?selected:localStorage.getItem("dc-lang")==="es"?"es":"en"}catch{}
 function node(tag,txt,cls){const x=document.createElement(tag);if(txt)x.textContent=txt;if(cls)x.className=cls;return x}
 const norm=v=>String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 function render(){
+ renderPublicRecords();
  const t=langCopy[lang],term=norm(q.value).trim(),order=new Intl.Collator(lang,{sensitivity:"base",numeric:true});
  const shown=entries.filter(b=>(!term||norm([b.name,b.category,b.city,b.description].join(" ")).includes(term))&&(!county.value||b.county===county.value)&&(!cat.value||b.category===cat.value)).sort((a,b)=>order.compare(a.name,b.name));
  const showOwner=!county.value&&!cat.value&&ownerBusinessMatches(q.value);byId("owner-submitted").hidden=!showOwner;
@@ -21,12 +22,13 @@ function render(){
  }
 }
 function translate(){
+ byId("public-records-title").textContent=lang==="es"?"Registros públicos, A–Z":"Public records, A–Z";byId("public-records-notice").textContent=lang==="es"?"Estado operativo sin confirmar. Los registros públicos no son negocios verificados ni respaldados por CHCC.":"Operating status not confirmed. Public records are not verified businesses or CHCC endorsements.";
  const t=langCopy[lang],owner=ownerBusiness.copy[lang],old=cat.value;
  document.documentElement.lang=lang;document.title=t.title+" | Discover Coryell";
  document.querySelectorAll("[data-copy]").forEach(e=>e.textContent=t[e.dataset.copy]||({owner:owner.section,intro:owner.approvedNote})[e.dataset.copy]);
  q.placeholder=t.placeholder;county.options[0].textContent=t.counties;byId("back").href="./index.html?lang="+lang+"#directory";
  const order=new Intl.Collator(lang,{sensitivity:"base",numeric:true});
- const values=[...new Set(entries.map(b=>b.category).filter(Boolean))].sort(order.compare);
+ const values=[...new Set([...entries,...publicEntries].map(b=>b.category).filter(Boolean))].sort(order.compare);
  cat.replaceChildren(new Option(t.categories,""),...values.map(v=>new Option(v,v)));cat.value=values.includes(old)?old:"";
  const button=byId("language");button.lang=lang==="en"?"es":"en";button.textContent=lang==="en"?"Español":"English";button.hidden=false;
  renderOwnerBusiness(byId("phoenix-securitas"),lang);render();
@@ -38,3 +40,16 @@ fetch("./data/approved-businesses.json",{cache:"no-store"}).then(r=>{if(!r.ok)th
  entries=Array.isArray(d.businesses)?d.businesses.filter(b=>b&&b.public_approved===true&&b.verification_status==="verified"&&typeof b.name==="string"&&b.name.trim()&&["Coryell","Bell","Lampasas"].includes(b.county)):[];
  state="ready";translate();
 }).catch(()=>{state="error";render()});
+
+function renderPublicRecords(){
+ const target=byId("public-records-results");if(!target)return;
+ const term=norm(q.value).trim(),order=new Intl.Collator(lang,{sensitivity:"base",numeric:true});
+ const shown=publicEntries.filter(b=>(!term||norm([b.name,b.category,b.city].join(" ")).includes(term))&&(!county.value||b.county===county.value)&&(!cat.value||b.category===cat.value)).sort((a,b)=>order.compare(a.name,b.name));
+ byId("public-records-count").textContent=publicState==="ready"?(lang==="es"?shown.length+" registros públicos":shown.length+" public-record candidates"):"";
+ target.replaceChildren();if(publicState==="error"){target.append(node("p",lang==="es"?"Los registros públicos no están disponibles.":"Public-record feed is not available.","empty"));return}
+ if(publicState!=="ready"){target.append(node("p",lang==="es"?"Cargando…":"Loading…","empty"));return}
+ if(!shown.length){target.append(node("p",lang==="es"?"No hay registros que coincidan.":"No matching public records.","empty"));return}
+ const limit=100;for(const b of shown.slice(0,limit)){const card=node("article",null,"card");card.append(node("strong",b.name),node("span",[b.category,b.city,b.county].filter(Boolean).join(" · "),"muted"),node("small",lang==="es"?"Estado operativo sin confirmar":"Operating status not confirmed","tag"));target.append(card)}
+ if(shown.length>limit)target.append(node("p",(lang==="es"?"Mostrando los primeros ":"Showing the first ")+limit+(lang==="es"?" resultados. Use los filtros para reducir la lista.":" results. Use filters to narrow the list."),"muted"));
+}
+fetch("./data/public-records.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Unavailable");return r.json()}).then(d=>{publicEntries=Array.isArray(d.businesses)?d.businesses.filter(b=>b&&b.public_approved===true&&b.verification_status==="public_record"&&b.operating_status==="unconfirmed"&&typeof b.name==="string"&&b.name.trim()&&["Coryell","Bell","Lampasas"].includes(b.county)):[];publicState="ready";translate()}).catch(()=>{publicState="error";renderPublicRecords()});
