@@ -4,18 +4,23 @@ const langCopy={
  es:{home:"Inicio de Discover Coryell",title:"Directorio de negocios",subtitle:"Directorio independiente de CHCC para los condados de Coryell, Bell y Lampasas",search:"Buscar negocios",placeholder:"Nombre o servicio",county:"Condado",counties:"Todos los condados",category:"Categoría",categories:"Todas las categorías",approved:"Negocios, A–Z",website:"Sitio oficial del negocio",loading:"Cargando fichas aprobadas…",error:"Las fichas aprobadas no están disponibles en este momento.",noMatch:"No hay negocios aprobados que coincidan con estos filtros.",empty:"La verificación está en curso. Todavía no hay negocios aprobados para publicación.",footer:"CHCC es una iniciativa independiente en formación. Aún no está constituida como corporación sin fines de lucro en Texas ni reconocida como exenta de impuestos federales. No se aceptan cuotas, patrocinios ni donaciones."}
 };
 const byId=id=>document.getElementById(id),q=byId("q"),county=byId("county"),cat=byId("category"),results=byId("results");
-let lang="en",entries=[],publicEntries=[],state="loading",publicState="loading";
+let lang="en",entries=[],publicEntries=[],state="loading",publicState="loading",page=0;const PAGE_SIZE=30;
 const url=new URL(location.href);try{const selected=url.searchParams.get("lang");lang=selected==="en"||selected==="es"?selected:localStorage.getItem("dc-lang")==="es"?"es":"en"}catch{}
 function node(tag,txt,cls){const x=document.createElement(tag);if(txt)x.textContent=txt;if(cls)x.className=cls;return x}
 const norm=v=>String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const recordKey=b=>[norm(b.name).replace(/[^a-z0-9]/g,""),norm(b.city),norm(b.county)].join("|");
 function render(){
  const t=langCopy[lang],term=norm(q.value).trim(),order=new Intl.Collator(lang,{sensitivity:"base",numeric:true});
- const shown=entries.filter(b=>(!term||norm([b.name,b.category,b.city,b.description].join(" ")).includes(term))&&(!county.value||b.county===county.value||b.service_counties?.includes(county.value))&&(!cat.value||b.category===cat.value)).sort((a,b)=>order.compare(a.name,b.name));const featured=shown.filter(b=>b.featured===true);const featuredNames=new Set(entries.filter(b=>b.featured===true).map(b=>norm(b.name)));const regular=shown.filter(b=>b.featured!==true).concat(publicEntries.filter(b=>!featuredNames.has(norm(b.name))&&(!term||norm([b.name,b.category,b.city].join(" ")).includes(term))&&(!county.value||b.county===county.value)&&(!cat.value||b.category===cat.value))).sort((a,b)=>order.compare(a.name,b.name));
+ const matches=b=>(!term||norm([b.name,b.category,b.city,b.description].join(" ")).includes(term))&&(!county.value||b.county===county.value||b.service_counties?.includes(county.value))&&(!cat.value||b.category===cat.value);
+ const approved=entries.filter(matches),featured=approved.filter(b=>b.featured===true);
+ const approvedKeys=new Set(entries.map(recordKey));
+ const regular=approved.filter(b=>b.featured!==true).concat(publicEntries.filter(b=>!approvedKeys.has(recordKey(b))&&matches(b))).sort((a,b)=>order.compare(a.name,b.name));
+ const pages=Math.max(1,Math.ceil(regular.length/PAGE_SIZE));page=Math.min(page,pages-1);
  
  byId("count").textContent=state==="ready"&&regular.length?(lang==="es"?regular.length+" negocios":regular.length+" business listings"):"";byId("approved-listings-title").hidden=state==="ready"&&!regular.length;byId("featured-title").hidden=state==="ready"&&!featured.length;
  results.replaceChildren();const featuredResults=byId("featured-results");featuredResults.replaceChildren();
- if(state!=="ready"){results.append(node("div",t[state]||t.error,"empty"));return}if(!featured.length&&!regular.length){results.hidden=true;featuredResults.hidden=true;return}results.hidden=!regular.length;featuredResults.hidden=!featured.length;
- for(const b of featured.concat(regular.slice(0,100))){
+ if(state!=="ready"){results.append(node("div",t[state]||t.error,"empty"));return}if(!featured.length&&!regular.length){results.hidden=true;featuredResults.hidden=true;byId("directory-pagination").hidden=true;return}results.hidden=!regular.length;featuredResults.hidden=!featured.length;
+ for(const b of featured.concat(regular.slice(page*PAGE_SIZE,(page+1)*PAGE_SIZE))){
   const card=node("article",null,"card"+(b.featured?" featured-business":""));
   if(b.featured)card.append(node("small",lang==="es"?"NEGOCIO DESTACADO":"FEATURED BUSINESS","featured-label"));
   const summary=node("button",null,"business-summary");summary.type="button";summary.setAttribute("aria-expanded","false");
@@ -27,9 +32,10 @@ function render(){
   if(b.contact&&norm(b.contact)!==norm(b.name))detail.append(node("p",b.contact,"muted"));
   const actions=node("div",null,"business-actions");
   if(b.phone){const a=node("a",lang==="es"?"☎ Llamar":"☎ Call","business-action");a.href="tel:"+b.phone.replace(/[^+\d]/g,"");actions.append(a)}
-  const address=b.public_business_address||b.public_address;
+  const address=b.public_business_address||b.public_address||(b.physical_location_verified===true?b.address:null);
   if(address&&b.physical_location_verified===true){const a=node("a",lang==="es"?"⌖ Mapa":"⌖ Map","business-action");a.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(address);a.target="_blank";a.rel="noopener noreferrer";actions.append(a)}
   if(b.website&&b.website.startsWith("https://")){const a=node("a",lang==="es"?"↗ Sitio web":"↗ Website","business-action");a.href=b.website;a.target="_blank";a.rel="noopener noreferrer";actions.append(a)}
+  if(!b.website&&b.verification_status==="public_record"){const a=node("a",lang==="es"?"⌕ Buscar en Google":"⌕ Find on Google","business-action");a.href="https://www.google.com/search?q="+encodeURIComponent([b.name,b.city,b.county,"Texas"].filter(Boolean).join(" "));a.target="_blank";a.rel="noopener noreferrer";actions.append(a)}
   if(actions.childElementCount)detail.append(actions);
   if(b.phone)detail.append(node("p",b.phone,"muted"));
   if(b.verification_status==="public_record")detail.append(node("small",lang==="es"?"Estado operativo sin confirmar":"Operating status not confirmed","tag"));
@@ -38,7 +44,15 @@ function render(){
   summary.addEventListener("click",()=>{detail.hidden=!detail.hidden;summary.setAttribute("aria-expanded",String(!detail.hidden))});
   card.append(detail);(b.featured===true?featuredResults:results).append(card);
  }
- if(regular.length>100)results.append(node("p",lang==="es"?"Mostrando 100 de "+regular.length+" negocios. Use los filtros para buscar más.":"Showing 100 of "+regular.length+" businesses. Use search or filters to find more.","muted"));
+ const nav=byId("directory-pagination");nav.replaceChildren();nav.hidden=regular.length<=PAGE_SIZE;
+ if(regular.length>PAGE_SIZE){
+  const previous=node("button",lang==="es"?"Anterior":"Previous","page-button");previous.type="button";previous.disabled=page===0;
+  const next=node("button",lang==="es"?"Siguiente":"Next","page-button");next.type="button";next.disabled=page===pages-1;
+  const label=node("span",(lang==="es"?"Página ":"Page ")+(page+1)+" / "+pages+" · "+regular.length+(lang==="es"?" negocios":" businesses"),"page-status");
+  previous.onclick=()=>{page--;render();byId("approved-listings-title").scrollIntoView({block:"start"})};
+  next.onclick=()=>{page++;render();byId("approved-listings-title").scrollIntoView({block:"start"})};
+  nav.append(previous,label,next);
+ }
 }
 function translate(){
  
@@ -53,7 +67,7 @@ function translate(){
  render();
 }
 byId("language").onclick=()=>{lang=lang==="en"?"es":"en";try{localStorage.setItem("dc-lang",lang);url.searchParams.set("lang",lang);history.replaceState(null,"",url)}catch{}translate()};
-[q,county,cat].forEach(el=>el.addEventListener("input",render));
+[q,county,cat].forEach(el=>el.addEventListener("input",()=>{page=0;render()}));
 translate();
 fetch("./data/approved-businesses.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Data unavailable");return r.json()}).then(d=>{
  entries=Array.isArray(d.businesses)?d.businesses.filter(b=>b&&b.public_approved===true&&["verified","owner_confirmed","public_source_confirmed"].includes(b.verification_status)&&typeof b.name==="string"&&b.name.trim()&&["Coryell","Bell","Lampasas"].includes(b.county)):[];
