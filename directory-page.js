@@ -5,7 +5,7 @@ const langCopy={
 };
 const byId=id=>document.getElementById(id),q=byId("q"),county=byId("county"),cat=byId("category"),results=byId("results");
 let lang="en",entries=[],publicEntries=[],state="loading",publicState="loading",page=0;const PAGE_SIZE=30;
-const url=new URL(location.href);try{const selected=url.searchParams.get("lang");lang=selected==="en"||selected==="es"?selected:localStorage.getItem("dc-lang")==="es"?"es":"en"}catch{}
+const url=new URL(location.href);const initialQuery=url.searchParams.get("q");if(initialQuery)byId("q").value=initialQuery.slice(0,180);try{const selected=url.searchParams.get("lang");lang=selected==="en"||selected==="es"?selected:localStorage.getItem("dc-lang")==="es"?"es":"en"}catch{}
 function node(tag,txt,cls){const x=document.createElement(tag);if(txt)x.textContent=txt;if(cls)x.className=cls;return x}
 const norm=v=>String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const recordKey=b=>[norm(b.name).replace(/[^a-z0-9]/g,""),norm(b.city),norm(b.county)].join("|");
