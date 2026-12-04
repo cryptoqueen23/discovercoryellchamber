@@ -111,7 +111,7 @@ function reply(q){
   const ul=node("ul",null,"records");supported.slice(0,4).forEach(s=>ul.append(record(s)));
   a.append(node("p",dict.match),ul);
  }else{
-  a.append(node("p",dict.noAnswer),link(dict.directory,"#directory"));
+  const directoryLink=link(lang==="es"?"Buscar en el directorio de negocios":"Search the business directory","./directory.html?lang="+lang+"&q="+encodeURIComponent(q.trim()));a.append(node("p",dict.noAnswer),directoryLink);
  }
 }
 function render(){dict=lang==="en"?en:es;document.documentElement.lang=lang;document.title=lang==="en"?"Discover Coryell | Copperas Cove and beyond":"Descubre Coryell | Copperas Cove y sus alrededores";$all("[data-t]").forEach(e=>e.textContent=dict[e.dataset.t]);$all("[data-alt]").forEach(e=>e.alt=dict[e.dataset.alt]);$all("[data-label]").forEach(e=>e.setAttribute("aria-label",dict[e.dataset.label]));$("language").textContent=lang==="en"?"Español":"English";$("language").lang=lang==="en"?"es":"en";$("language").setAttribute("aria-label",lang==="en"?"Español":"English");$("query").placeholder=dict.qPlaceholder;$("verified-directory-link").href="./directory.html?lang="+lang;document.querySelector(".directory-preview-link").href="./directory.html?lang="+lang;$("photo-credits-link").href="./photography.html?lang="+lang;$("map-svg").setAttribute("aria-label",lang==="en"?"Approximate community positions":"Posiciones aproximadas de las localidades");
