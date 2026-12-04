@@ -13,7 +13,7 @@ function render(){
  const t=langCopy[lang],term=norm(q.value).trim(),order=new Intl.Collator(lang,{sensitivity:"base",numeric:true});
  const shown=entries.filter(b=>(!term||norm([b.name,b.category,b.city,b.description].join(" ")).includes(term))&&(!county.value||b.county===county.value)&&(!cat.value||b.category===cat.value)).sort((a,b)=>(Number(Boolean(b.featured))-Number(Boolean(a.featured)))||order.compare(a.name,b.name));
  
- byId("count").textContent=state==="ready"?(lang==="en"?shown.length+" directory "+(shown.length===1?"listing":"listings"):shown.length+" "+(shown.length===1?"ficha":"fichas")):"";
+ byId("count").textContent=state==="ready"&&shown.length?(lang==="en"?shown.length+" directory "+(shown.length===1?"listing":"listings"):shown.length+" "+(shown.length===1?"ficha":"fichas")):"";byId("approved-listings-title").hidden=state==="ready"&&!shown.length;
  results.replaceChildren();
  if(state!=="ready"){results.append(node("div",t[state]||t.error,"empty"));return}if(!shown.length){results.hidden=true;return}results.hidden=false;
  for(const b of shown){
