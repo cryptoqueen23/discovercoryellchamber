@@ -187,14 +187,13 @@ $("filters").addEventListener("submit",e=>{e.preventDefault();$("atlas-results")
 $("profile").onsubmit=e=>{e.preventDefault();let url;try{url=new URL($("publicWebsite").value);if(!/^https?:$/.test(url.protocol))throw Error()}catch{$("draft-msg").textContent=dict.error;return}const blob=new Blob([JSON.stringify({type:$("requestType").value,name:$("publicName").value.trim(),publicWebsite:url.href,status:"NOT_SUBMITTED"},null,2)],{type:"application/json"});const path=URL.createObjectURL(blob);const a=link("","");a.href=path;a.download="discover-coryell-draft.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(path),500);$("draft-msg").textContent=dict.draft};
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvent=e;$("install").hidden=false});$("install").onclick=async()=>{if(installEvent){await installEvent.prompt();installEvent=null;$("install").hidden=true}};if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 function initLogoMotion(){
- const video=$("hero-video"),replay=$("hero-replay"),stage=video.parentElement;
+ const video=$("hero-video"),stage=video.parentElement;
  const still=stage.querySelector("img");
  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
  const supported=Boolean(video.canPlayType('video/mp4; codecs="avc1.4D401F"'));
  let attempt=0;
  function showStill(){stage.classList.remove("video-active")}
  function usePreference(){
-  replay.hidden=reduced.matches||!supported||!navigator.onLine;
   if(reduced.matches||!navigator.onLine){
    ++attempt;
    video.pause();showStill();
@@ -214,8 +213,8 @@ function initLogoMotion(){
   try{await video.play()}catch{if(request===attempt)showStill()}
  }
  video.addEventListener("playing",()=>{if(!reduced.matches&&navigator.onLine)stage.classList.add("video-active")});
- for(const event of ["ended","error","emptied"])video.addEventListener(event,showStill);
- replay.addEventListener("click",()=>play(true));
+ video.addEventListener("ended",()=>{if(!reduced.matches&&navigator.onLine)play(true)});
+ for(const event of ["error","emptied"])video.addEventListener(event,showStill);
  if(typeof reduced.addEventListener==="function")reduced.addEventListener("change",usePreference);
  else if(typeof reduced.addListener==="function")reduced.addListener(usePreference);
  window.addEventListener("online",usePreference);window.addEventListener("offline",usePreference);
