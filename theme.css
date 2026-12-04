@@ -92,3 +92,11 @@ html:lang(en) #site-policies [lang="es"],html:lang(es) #site-policies [lang="en"
 #chcc-formation-notice.policy-details:not([open]){border:0;padding:0}
 #chcc-formation-notice.policy-details[open]{border:1px solid #7b91b5;border-radius:10px;padding:1rem}
 html:lang(en) .policy-links [lang="es"],html:lang(es) .policy-links [lang="en"],html:lang(en) .policy-details [lang="es"],html:lang(es) .policy-details [lang="en"]{display:none!important}
+
+/* Video audit 2026-12-04: all navy cards and search results, both themes. */
+html .card,html .record,html .ask-card .record{background:#1b2e4e!important;color:#f5f8ff!important;border-color:#7188ad!important}
+html .card h3,html .card h2,html .record strong,html .record h3{color:#fff!important}
+html .card p,html .record p,html .record small,html .ask-card .record small,html .card .muted{color:#e3ecfa!important;opacity:1!important}
+html .card .eyebrow,html .record .eyebrow{color:#ffdb82!important}
+html .card a,html .record a,html .ask-card .record a{color:#ffe08c!important;text-decoration:underline;text-underline-offset:3px}
+html .card a:focus-visible,html .record a:focus-visible{outline:3px solid #ffe08c;outline-offset:3px}
