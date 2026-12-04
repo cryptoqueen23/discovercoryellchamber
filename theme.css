@@ -62,3 +62,11 @@ html:lang(en) #chcc-formation-notice p[lang="es"],html:lang(es) #chcc-formation-
 :root[data-theme="dark"] .page-disclosure>summary{color:#fff}
 :root[data-theme="dark"] .page-disclosure .disclosure-body{color:#edf4ff}
 :root[data-theme="dark"] .directory-preview{color:#edf4ff}
+
+/* Story cards (History, Outdoors, Trails): never inherit navy-on-navy text. */
+:root[data-theme="dark"] #cove-stories .card,:root[data-theme="dark"] #gates-stories .card,:root[data-theme="dark"] #county-stories .card{background:#1b2e4e!important;border:1px solid #6980a5!important;color:#f3f7ff!important}
+:root[data-theme="dark"] #cove-stories .card h3,:root[data-theme="dark"] #gates-stories .card h3,:root[data-theme="dark"] #county-stories .card h3{color:#fff!important}
+:root[data-theme="dark"] #cove-stories .card p,:root[data-theme="dark"] #gates-stories .card p,:root[data-theme="dark"] #county-stories .card p{color:#e4ecfa!important}
+:root[data-theme="dark"] #cove-stories .card .eyebrow,:root[data-theme="dark"] #gates-stories .card .eyebrow,:root[data-theme="dark"] #county-stories .card .eyebrow{color:#ffdb82!important}
+:root[data-theme="dark"] #cove-stories .card a,:root[data-theme="dark"] #gates-stories .card a,:root[data-theme="dark"] #county-stories .card a{color:#ffdc82!important;text-decoration:underline;text-underline-offset:3px}
+:root[data-theme="dark"] #cove-stories .card a:focus-visible,:root[data-theme="dark"] #gates-stories .card a:focus-visible,:root[data-theme="dark"] #county-stories .card a:focus-visible{outline:3px solid #ffdc82;outline-offset:4px}
