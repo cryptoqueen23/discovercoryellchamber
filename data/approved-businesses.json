@@ -32,7 +32,13 @@
       "public_approved": true,
       "operating_status": "owner_reported",
       "source_type": "owner_provided",
-      "featured": true
+      "featured": true,
+      "service_counties": [
+        "Coryell",
+        "Bell",
+        "Lampasas"
+      ],
+      "service_delivery": "Online and by phone"
     },
     {
       "name": "Phoenix Tech",
@@ -45,7 +51,13 @@
       "operating_status": "owner_reported",
       "source_type": "owner_provided",
       "category": "Technology and software",
-      "description": "App development and website development"
+      "description": "App development and website development",
+      "service_counties": [
+        "Coryell",
+        "Bell",
+        "Lampasas"
+      ],
+      "service_delivery": "Online and by phone"
     },
     {
       "name": "Marimer Cruz-Nieves | Crypto Consultant",
@@ -57,7 +69,13 @@
       "operating_status": "owner_reported",
       "source_type": "owner_provided",
       "category": "Web3 and Digital Assets",
-      "description": "Cryptocurrency consulting"
+      "description": "Cryptocurrency consulting",
+      "service_counties": [
+        "Coryell",
+        "Bell",
+        "Lampasas"
+      ],
+      "service_delivery": "Online and by phone"
     }
   ]
 }
