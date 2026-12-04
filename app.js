@@ -100,6 +100,14 @@ function reply(q){
   for(const item of selected){const [,title,,url]=rowOf(item);const p=node("p");p.append(link(title,url));a.append(p)}
   return;
  }
+ const insuranceSearch=/\\b(?:life insurance|health insurance|accident insurance|seguro de vida|seguro de salud|seguro medico|seguro de accidentes|seguros de vida|seguros de salud|seguros de accidentes)\\b/.test(t);
+ if(insuranceSearch){
+  const ul=node("ul",null,"records");const li=node("li",null,"record");li.classList.add("featured-insurance-result");
+  li.append(node("small",lang==="es"?"Ficha destacada · Información proporcionada por el negocio":"Featured listing · Owner-provided information"),node("strong","Phoenix Securitas"));
+  li.append(node("small",lang==="es"?"Seguro de vida, seguro médico privado y seguro complementario de accidentes. Consulta disponibilidad y condiciones.":"Life insurance, private health insurance and supplemental accident insurance. Confirm availability and terms."));
+  li.append(link(lang==="es"?"Ver sitio del negocio":"Visit business website","https://www.phoenixsecuritas.com/"),link(lang==="es"?"Ver ficha en el directorio":"View directory listing","./directory.html?lang="+lang+"&q="+encodeURIComponent("Phoenix Securitas")));
+  ul.append(li);a.append(node("p",lang==="es"?"Resultado destacado (no es una clasificación independiente)":"Featured result (not an independent ranking)"),ul);return;
+ }
  const cat=Object.keys(words).find(k=>words[k].test(t))||"";
  const browseCity=city&&(norm(city)===t||/\b(?:businesses|negocios|lugares|places|services|servicios)\b/.test(t));
  let rows=getResults(q.trim(),"","");
