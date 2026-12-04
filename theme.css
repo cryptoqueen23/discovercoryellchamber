@@ -79,3 +79,16 @@ html:lang(en) #chcc-formation-notice p[lang="es"],html:lang(es) #chcc-formation-
 html:lang(en) #site-policies [lang="es"],html:lang(es) #site-policies [lang="en"]{display:none!important}
 :root[data-theme="dark"] .eyebrow:not(.hero .eyebrow):not(.cove-chapter .eyebrow):not(.beyond-chapter .eyebrow){color:#ffda78}
 :root[data-theme="dark"] .ask-card .suggestions button{color:#f5f8ff;border-color:#a6b8d7}
+
+/* Compact footer legal navigation: policies hidden until opened. */
+.policy-links{display:flex;flex:1 1 100%;gap:.6rem 1.2rem;flex-wrap:wrap;align-items:center}
+.policy-links a{color:#f4f7ff;text-decoration:underline;text-underline-offset:4px;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.policy-links a:hover,.policy-links a:focus-visible{color:#ffda78}
+#site-policies.site-policies{display:block;flex:1 1 100%;width:100%;padding:0;border:0}
+#site-policies .policy-details:not([open]){display:none}
+#site-policies .policy-details[open]{border:1px solid #7b91b5;border-radius:10px;padding:1rem;margin:.5rem 0}
+.policy-details summary{cursor:pointer;color:#ffda78;font-weight:700;min-height:44px;display:list-item;padding:.5rem}
+#chcc-formation-notice.policy-details{flex:1 1 100%;width:100%}
+#chcc-formation-notice.policy-details:not([open]){border:0;padding:0}
+#chcc-formation-notice.policy-details[open]{border:1px solid #7b91b5;border-radius:10px;padding:1rem}
+html:lang(en) .policy-links [lang="es"],html:lang(es) .policy-links [lang="en"],html:lang(en) .policy-details [lang="es"],html:lang(es) .policy-details [lang="en"]{display:none!important}
