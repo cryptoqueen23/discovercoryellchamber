@@ -17,7 +17,9 @@ function render(){
   const textMatch=!tokens.length||tokens.every(word=>hay.includes(word));
   return textMatch&&(!county.value||b.county===county.value||b.service_counties?.includes(county.value))&&(!cat.value||b.category===cat.value);
  };
- const approved=entries.filter(matches),featured=approved.filter(b=>b.featured===true);
+ const insuranceIntent=/\\b(?:insurance|insurances|seguro|seguros)\\b/.test(term);
+ const insuranceFeatured=insuranceIntent?entries.filter(b=>b.featured===true&&norm(b.name).includes("phoenix securitas")):[];
+ const approved=entries.filter(matches),featured=[...insuranceFeatured,...approved.filter(b=>b.featured===true&&!insuranceFeatured.includes(b))];
  const approvedKeys=new Set(entries.map(recordKey));
  const regular=approved.filter(b=>b.featured!==true).concat(publicEntries.filter(b=>!approvedKeys.has(recordKey(b))&&matches(b))).sort((a,b)=>order.compare(a.name,b.name));
  const pages=Math.max(1,Math.ceil(regular.length/PAGE_SIZE));page=Math.min(page,pages-1);
