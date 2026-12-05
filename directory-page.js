@@ -26,7 +26,7 @@ function render(){
  
  byId("count").textContent=state==="ready"&&regular.length?(lang==="es"?regular.length+" negocios":regular.length+" business listings"):"";byId("approved-listings-title").hidden=state==="ready"&&!regular.length;byId("featured-title").hidden=state==="ready"&&!featured.length;
  results.replaceChildren();const featuredResults=byId("featured-results");featuredResults.replaceChildren();
- if(state!=="ready"){results.append(node("div",t[state]||t.error,"empty"));return}if(!featured.length&&!regular.length){results.hidden=true;featuredResults.hidden=true;byId("directory-pagination").hidden=true;return}results.hidden=!regular.length;featuredResults.hidden=!featured.length;
+ if(state!=="ready"){results.append(node("div",t[state]||t.error,"empty"));return}if(!featured.length&&!regular.length){results.hidden=false;results.append(node("p",lang==="es"?"No encontramos coincidencias. Prueba con otro servicio, nombre o condado.":"No matching businesses found. Try a different service, business name or county.","empty"));featuredResults.hidden=true;byId("directory-pagination").hidden=true;return}results.hidden=!regular.length;featuredResults.hidden=!featured.length;
  for(const b of featured.concat(regular.slice(page*PAGE_SIZE,(page+1)*PAGE_SIZE))){
   const card=node("article",null,"card"+(b.featured?" featured-business":""));
   if(b.featured)card.append(node("small",lang==="es"?"NEGOCIO DESTACADO":"FEATURED BUSINESS","featured-label"));
